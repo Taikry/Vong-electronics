@@ -117,7 +117,7 @@ export function Header() {
 
         {/* Inline Desktop Navigation */}
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto px-2 xl:gap-1 lg:flex"
+          className="no-scrollbar hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto px-1 lg:flex"
           aria-label="Main Navigation"
         >
           {navItems.map((item) => (
@@ -126,7 +126,7 @@ export function Header() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `ios-press whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition xl:px-3 xl:text-[13px] ${
+                `ios-press whitespace-nowrap rounded-full px-2 py-1.5 text-[11.5px] font-semibold transition xl:px-2.5 xl:text-xs ${
                   isActive
                     ? 'border border-[#10B981]/40 bg-[#10B981]/18 text-[#34D399]'
                     : 'text-[#A7B5AC] hover:bg-white/[0.06] hover:text-white'
@@ -159,11 +159,11 @@ export function Header() {
 
           <Link
             to="/cart"
-            className="ios-press relative inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-3 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50"
+            className="ios-press relative inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-2.5 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50 xl:px-3"
             aria-label={t.nav.cart}
           >
             <ShoppingCart className="h-4 w-4 text-[#34D399]" />
-            <span className="hidden sm:inline">{t.nav.cart}</span>
+            <span className="hidden 2xl:inline">{t.nav.cart}</span>
             {itemCount > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#10B981] px-1 text-[10px] font-extrabold text-[#050B08]">
                 {itemCount}
@@ -173,10 +173,10 @@ export function Header() {
 
           <Link
             to={user ? '/account' : '/login'}
-            className="ios-press inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-3 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50"
+            className="ios-press inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-2.5 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50 xl:px-3"
           >
             <User className="h-4 w-4 text-[#34D399]" />
-            <span className="hidden md:inline max-w-[90px] truncate">
+            <span className="hidden xl:inline max-w-[90px] truncate">
               {user ? user.fullName : t.nav.login}
             </span>
           </Link>
