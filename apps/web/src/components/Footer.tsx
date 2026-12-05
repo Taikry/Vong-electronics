@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import { useI18n } from '../i18n';
 import { BrandLogo } from './BrandLogo';
@@ -126,6 +126,14 @@ export function Footer() {
           <Link to="/admin/login" className="hover:text-[#34D399]">
             {t.nav.admin}
           </Link>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="ios-press inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#101A15] px-3 py-1 font-semibold text-[#34D399] hover:border-[#10B981]"
+          >
+            <ArrowUp className="h-3 w-3" />
+            {lang === 'km' ? 'ឡើងលើ' : 'Top'}
+          </button>
         </div>
       </div>
     </footer>

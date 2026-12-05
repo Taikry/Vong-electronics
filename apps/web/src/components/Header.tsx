@@ -1,35 +1,44 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Globe,
   Menu,
   MessageCircle,
+  Moon,
   Phone,
   Search,
   ShieldCheck,
   ShoppingCart,
+  Sun,
   User,
   Wrench,
-  X
+  X,
+  Zap
 } from 'lucide-react';
+import type { ProductDTO } from '@vong/shared';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { useTheme } from '../contexts/ThemeContext';
 import { useI18n } from '../i18n';
+import { apiRequest } from '../lib/api';
 import { BrandLogo } from './BrandLogo';
 
 export function Header() {
-  const { lang, setLang, t } = useI18n();
-  const { currency, setCurrency } = useCurrency();
-  const { itemCount } = useCart();
+  const { lang, setLang, pick, t } = useI18n();
+  const { currency, setCurrency, formatPrice } = useCurrency();
+  const { itemCount, openDrawer } = useCart();
   const { user } = useAuth();
   const { settings } = useSettings();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [searchResults, setSearchResults] = useState<ProductDTO[]>([]);
+  const [searching, setSearching] = useState(false);
 
   const navItems = [
     { to: '/', label: t.nav.home },
@@ -43,12 +52,87 @@ export function Header() {
     { to: '/contact', label: t.nav.contact }
   ];
 
+  useEffect(() => {
+    const q = searchTerm.trim();
+    if (q.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+
+    let cancelled = false;
+    setSearching(true);
+    const timer = window.setTimeout(() => {
+      apiRequest<ProductDTO[]>(`/products?q=${encodeURIComponent(q)}&pageSize=6`)
+        .then((rows) => {
+          if (!cancelled) setSearchResults(rows);
+        })
+        .catch(() => {
+          if (!cancelled) setSearchResults([]);
+        })
+        .finally(() => {
+          if (!cancelled) setSearching(false);
+        });
+    }, 220);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [searchTerm]);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchTerm.trim();
     navigate(q ? `/shop?q=${encodeURIComponent(q)}` : '/shop');
     setMobileOpen(false);
     setSearchOpen(false);
+    setSearchResults([]);
+  };
+
+  const renderLiveResults = () => {
+    if (searchTerm.trim().length < 2) return null;
+    if (!searching && searchResults.length === 0) return null;
+
+    return (
+      <div className="ios-card mt-2 overflow-hidden rounded-[20px] p-2 shadow-2xl">
+        {searching && (
+          <p className="px-3 py-2 text-xs text-[#A7B5AC]">{t.common.loading}</p>
+        )}
+        {searchResults.map((p) => (
+          <Link
+            key={p.id}
+            to={`/products/${p.slug}`}
+            onClick={() => {
+              setSearchOpen(false);
+              setMobileOpen(false);
+              setSearchResults([]);
+            }}
+            className="flex items-center justify-between gap-3 rounded-[14px] px-3 py-2 transition hover:bg-[#10B981]/15"
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#08100C]">
+                {p.images[0]?.url ? (
+                  <img src={p.images[0].url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-[#34D399]/60">
+                    <Zap className="h-4 w-4" />
+                  </div>
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-white">{pick(p.nameKm, p.nameEn)}</p>
+                <p className="truncate text-[10px] text-[#A7B5AC]">
+                  {pick(p.category.nameKm, p.category.nameEn)}
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 text-xs font-extrabold text-[#34D399]">
+              {p.effectivePriceUsd > 0 ? formatPrice(p.effectivePriceUsd) : t.shop.contactForPrice}
+            </span>
+          </Link>
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -69,7 +153,7 @@ export function Header() {
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <a
               href={settings.telegramUrl}
               target="_blank"
@@ -79,6 +163,21 @@ export function Header() {
               <MessageCircle className="h-3 w-3 text-[#34D399]" />
               Telegram
             </a>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to Light Showroom' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? 'Light Showroom' : 'Dark Mode'}
+              className="ios-press inline-flex items-center gap-1 rounded-full border border-white/12 bg-[#101A15] px-2.5 py-0.5 text-[10px] font-semibold text-white hover:border-[#10B981]"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-3 w-3 text-[#34D399]" />
+              ) : (
+                <Moon className="h-3 w-3 text-[#059669]" />
+              )}
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
 
             <div className="ios-segmented inline-flex" role="group" aria-label="Currency">
               {(['USD', 'KHR'] as const).map((c) => (
@@ -112,7 +211,7 @@ export function Header() {
       {/* Row 2: Compact Single Main Bar (Logo + Inline Nav + Search + Actions) */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-2.5">
         <Link to="/" aria-label="VONG ELECTRONICS Home" className="ios-press shrink-0">
-          <BrandLogo variant="full" tone="dark" />
+          <BrandLogo variant="full" tone={theme} />
         </Link>
 
         {/* Inline Desktop Navigation */}
@@ -157,8 +256,9 @@ export function Header() {
             <span className="hidden 2xl:inline">{t.buttons.bookRepair}</span>
           </Link>
 
-          <Link
-            to="/cart"
+          <button
+            type="button"
+            onClick={openDrawer}
             className="ios-press relative inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-2.5 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50 xl:px-3"
             aria-label={t.nav.cart}
           >
@@ -169,14 +269,14 @@ export function Header() {
                 {itemCount}
               </span>
             )}
-          </Link>
+          </button>
 
           <Link
             to={user ? '/account' : '/login'}
             className="ios-press inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#14221B]/95 px-2.5 py-2 text-xs font-semibold text-white hover:border-[#10B981]/50 xl:px-3"
           >
             <User className="h-4 w-4 text-[#34D399]" />
-            <span className="hidden xl:inline max-w-[90px] truncate">
+            <span className="hidden max-w-[90px] truncate xl:inline">
               {user ? user.fullName : t.nav.login}
             </span>
           </Link>
@@ -202,31 +302,34 @@ export function Header() {
         </div>
       </div>
 
-      {/* Expandable Desktop Search Overlay Bar (only opens when clicked) */}
+      {/* Expandable Desktop Search Overlay Bar with Live Results */}
       {searchOpen && (
-        <div className="hidden border-t border-white/10 bg-[#050B08]/98 px-4 py-2.5 lg:block">
-          <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl items-center gap-2">
-            <label htmlFor="header-search-desktop" className="sr-only">
-              {t.nav.searchPlaceholder}
-            </label>
-            <input
-              id="header-search-desktop"
-              name="q"
-              type="search"
-              autoFocus
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder={t.nav.searchPlaceholder}
-              className="ios-input flex-1 px-4 py-2 text-sm text-white placeholder-[#A7B5AC]"
-            />
-            <button
-              type="submit"
-              className="ios-press inline-flex items-center gap-1.5 rounded-full bg-[#10B981] px-5 py-2 text-xs font-extrabold text-[#050B08] hover:bg-[#34D399]"
-            >
-              <Search className="h-3.5 w-3.5" />
-              {lang === 'km' ? 'ស្វែងរក' : 'Search'}
-            </button>
-          </form>
+        <div className="hidden border-t border-white/10 bg-[#050B08]/98 px-4 py-3 lg:block">
+          <div className="mx-auto max-w-2xl">
+            <form onSubmit={handleSearch} className="flex items-center gap-2">
+              <label htmlFor="header-search-desktop" className="sr-only">
+                {t.nav.searchPlaceholder}
+              </label>
+              <input
+                id="header-search-desktop"
+                name="q"
+                type="search"
+                autoFocus
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder={t.nav.searchPlaceholder}
+                className="ios-input flex-1 px-4 py-2 text-sm text-white placeholder-[#A7B5AC]"
+              />
+              <button
+                type="submit"
+                className="ios-press inline-flex items-center gap-1.5 rounded-full bg-[#10B981] px-5 py-2 text-xs font-extrabold text-[#050B08] hover:bg-[#34D399]"
+              >
+                <Search className="h-3.5 w-3.5" />
+                {lang === 'km' ? 'ស្វែងរក' : 'Search'}
+              </button>
+            </form>
+            {renderLiveResults()}
+          </div>
         </div>
       )}
 
@@ -245,7 +348,7 @@ export function Header() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={t.nav.searchPlaceholder}
-                className="w-full rounded-full border border-white/15 bg-[#101A15] py-2.5 pl-4 pr-10 text-sm text-white placeholder-[#A7B5AC]"
+                className="ios-input w-full py-2.5 pl-4 pr-10 text-sm text-white placeholder-[#A7B5AC]"
               />
               <button
                 type="submit"
@@ -255,6 +358,7 @@ export function Header() {
                 <Search className="h-4 w-4" />
               </button>
             </div>
+            {renderLiveResults()}
           </form>
 
           <div className="grid grid-cols-2 gap-2">

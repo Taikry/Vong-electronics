@@ -7,6 +7,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
 import { CurrencyProvider } from './contexts/CurrencyContext';
 import { SettingsProvider } from './contexts/SettingsContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { I18nProvider } from './i18n';
 
@@ -76,13 +77,14 @@ function RouteFallback() {
 export function App() {
   return (
     <BrowserRouter>
-      <SettingsProvider>
-        <I18nProvider>
-          <CurrencyProvider>
-            <ToastProvider>
-              <AuthProvider>
-                <CartProvider>
-                  <Suspense fallback={<RouteFallback />}>
+      <ThemeProvider>
+        <SettingsProvider>
+          <I18nProvider>
+            <CurrencyProvider>
+              <ToastProvider>
+                <AuthProvider>
+                  <CartProvider>
+                    <Suspense fallback={<RouteFallback />}>
                     <Routes>
                       {/* 19 Public Pages + Auth Routes */}
                       <Route element={<PublicLayout />}>
@@ -237,12 +239,13 @@ export function App() {
                       </Route>
                     </Routes>
                   </Suspense>
-                </CartProvider>
-              </AuthProvider>
-            </ToastProvider>
-          </CurrencyProvider>
-        </I18nProvider>
-      </SettingsProvider>
+                  </CartProvider>
+                </AuthProvider>
+              </ToastProvider>
+            </CurrencyProvider>
+          </I18nProvider>
+        </SettingsProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

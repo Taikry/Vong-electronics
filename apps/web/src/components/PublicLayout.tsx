@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { CartDrawer } from './CartDrawer';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { MobileContactBar } from './MobileContactBar';
@@ -12,6 +13,7 @@ export function PublicLayout() {
       </main>
       <Footer />
       <MobileContactBar />
+      <CartDrawer />
     </div>
   );
 }

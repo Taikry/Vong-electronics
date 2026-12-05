@@ -136,7 +136,7 @@ export function VideoShowcaseCard({
             />
 
             {/* Top-left Reels Pill Badge */}
-            <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050B08]/80 px-3 py-1 text-[11px] font-bold text-[#34D399] backdrop-blur-md">
+            <div className="photo-overlay-light pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050B08]/80 px-3 py-1 text-[11px] font-bold text-[#34D399] backdrop-blur-md">
               {kind === 'ebike' ? <Zap className="h-3.5 w-3.5" /> : <Wrench className="h-3.5 w-3.5" />}
               {badge}
             </div>
@@ -147,14 +147,14 @@ export function VideoShowcaseCard({
                 type="button"
                 onClick={togglePlay}
                 aria-label={`Play ${title}`}
-                className="ios-press absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34D399]/50 bg-[#050B08]/75 text-[#34D399] shadow-[0_0_30px_rgba(16,185,129,0.35)] backdrop-blur-xl transition hover:scale-105 hover:bg-[#10B981] hover:text-[#050B08]"
+                className="photo-overlay-light ios-press absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34D399]/50 bg-[#050B08]/75 text-[#34D399] shadow-[0_0_30px_rgba(16,185,129,0.35)] backdrop-blur-xl transition hover:scale-105 hover:bg-[#10B981] hover:text-[#050B08]"
               >
                 <Play className="ml-0.5 h-6 w-6 fill-current" />
               </button>
             )}
 
             {/* Custom Reels Bottom Bar */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-2.5 pt-8">
+            <div className="photo-overlay-light absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-2.5 pt-8">
               <div className="mb-2 h-1 w-full overflow-hidden rounded-full bg-white/20">
                 <div
                   className="h-full rounded-full bg-[#10B981] transition-[width] duration-150"

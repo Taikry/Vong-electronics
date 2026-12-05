@@ -1,6 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Calendar, CheckCircle2, ImagePlus, Wrench, X } from 'lucide-react';
+import {
+  Battery,
+  BatteryCharging,
+  Cable,
+  Calendar,
+  CheckCircle2,
+  CircleDot,
+  Cpu,
+  Disc,
+  Gauge,
+  HelpCircle,
+  ImagePlus,
+  Monitor,
+  PlugZap,
+  Sliders,
+  Wrench,
+  X
+} from 'lucide-react';
 import { REPAIR_CATEGORIES, type RepairBookingDTO, type RepairCategory } from '@vong/shared';
 import { VideoShowcaseCard } from '../components/VideoShowcase';
 import { useAuth } from '../contexts/AuthContext';
@@ -37,6 +54,47 @@ export function RepairBookingPage() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [submittedBooking, setSubmittedBooking] = useState<RepairBookingDTO | null>(null);
+
+  const photoPreviews = useMemo(
+    () => photos.map((file) => ({ file, url: URL.createObjectURL(file) })),
+    [photos]
+  );
+
+  useEffect(() => {
+    return () => {
+      for (const p of photoPreviews) URL.revokeObjectURL(p.url);
+    };
+  }, [photoPreviews]);
+
+  const categoryIcon = (cat: RepairCategory) => {
+    switch (cat) {
+      case 'BATTERY_INSPECTION':
+        return <Battery className="h-4 w-4 shrink-0" />;
+      case 'BATTERY_REPLACEMENT':
+        return <BatteryCharging className="h-4 w-4 shrink-0" />;
+      case 'BATTERY_CHARGING':
+      case 'CHARGER_REPAIR':
+        return <PlugZap className="h-4 w-4 shrink-0" />;
+      case 'MOTOR_REPAIR':
+        return <Cpu className="h-4 w-4 shrink-0" />;
+      case 'CONTROLLER_REPAIR':
+        return <Sliders className="h-4 w-4 shrink-0" />;
+      case 'ELECTRICAL_WIRING':
+        return <Cable className="h-4 w-4 shrink-0" />;
+      case 'BRAKE_REPAIR':
+        return <Disc className="h-4 w-4 shrink-0" />;
+      case 'TIRE_REPLACEMENT':
+        return <CircleDot className="h-4 w-4 shrink-0" />;
+      case 'DISPLAY_PANEL_REPAIR':
+        return <Monitor className="h-4 w-4 shrink-0" />;
+      case 'THROTTLE_REPAIR':
+        return <Gauge className="h-4 w-4 shrink-0" />;
+      case 'FULL_MAINTENANCE':
+        return <Wrench className="h-4 w-4 shrink-0" />;
+      default:
+        return <HelpCircle className="h-4 w-4 shrink-0" />;
+    }
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(e.target.files ?? []);
@@ -286,22 +344,31 @@ export function RepairBookingPage() {
         </div>
 
         <div>
-          <label htmlFor="repair-problem-category" className="mb-1.5 block text-xs font-semibold text-[#A7B5AC]">
-            {lang === 'km' ? 'ប្រភេទបញ្ហា *' : 'Problem Category *'}
-          </label>
-          <select
-            id="repair-problem-category"
-            name="problemCategory"
-            value={problemCategory}
-            onChange={(e) => setProblemCategory(e.target.value as RepairCategory)}
-            className="ios-input w-full px-4 py-2.5 text-sm text-white"
-          >
-            {REPAIR_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {t.repairCategories[cat]}
-              </option>
-            ))}
-          </select>
+          <span className="mb-2 block text-xs font-semibold text-[#A7B5AC]">
+            {lang === 'km' ? 'ជ្រើសរើសប្រភេទបញ្ហា *' : 'Select Problem Category *'}
+          </span>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {REPAIR_CATEGORIES.map((cat) => {
+              const selected = problemCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setProblemCategory(cat)}
+                  className={`ios-press flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-xs font-semibold transition ${
+                    selected
+                      ? 'border-[#10B981] bg-[#064E3B] text-white shadow-[0_0_16px_rgba(16,185,129,0.2)]'
+                      : 'border-white/10 bg-[#08100C]/85 text-[#A7B5AC] hover:border-[#10B981]/40 hover:text-white'
+                  }`}
+                >
+                  <span className={selected ? 'text-[#34D399]' : 'text-[#10B981]'}>
+                    {categoryIcon(cat)}
+                  </span>
+                  <span className="line-clamp-2">{t.repairCategories[cat]}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div>
@@ -384,18 +451,18 @@ export function RepairBookingPage() {
               className="hidden"
             />
           </label>
-          {photos.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {photos.map((file, idx) => (
+          {photoPreviews.length > 0 && (
+            <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+              {photoPreviews.map(({ file, url }, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 rounded-full border border-white/15 bg-[#14221B] px-3 py-1.5 text-xs text-white"
+                  className="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-[#14221B]"
                 >
-                  <span className="max-w-[160px] truncate">{file.name}</span>
+                  <img src={url} alt={file.name} className="h-full w-full object-cover" />
                   <button
                     type="button"
                     onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== idx))}
-                    className="text-red-400 hover:text-red-300"
+                    className="absolute right-1.5 top-1.5 rounded-full bg-black/75 p-1 text-red-400 hover:text-red-300"
                     aria-label="Remove photo"
                   >
                     <X className="h-3.5 w-3.5" />

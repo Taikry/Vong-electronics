@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal } from 'lucide-react';
+import { Scale, SlidersHorizontal, X } from 'lucide-react';
 import type { BrandDTO, CategoryDTO, ProductDTO } from '@vong/shared';
+import { CompareModal } from '../components/CompareModal';
 import { ProductCard } from '../components/ProductCard';
 import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
 import { EmptyState, ErrorState, ProductGridSkeleton } from '../components/States';
 import { VideoShowcaseCard } from '../components/VideoShowcase';
 import { useSettings } from '../contexts/SettingsContext';
+import { useToast } from '../contexts/ToastContext';
 import { useI18n } from '../i18n';
 import { apiRequest, apiRequestWithMeta } from '../lib/api';
 import { SeoHead } from '../lib/seo';
@@ -26,6 +28,7 @@ export function ShopPage({
 }: ShopPageProps) {
   const { lang, pick, t } = useI18n();
   const { settings } = useSettings();
+  const { notify } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
@@ -36,6 +39,25 @@ export function ShopPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [quickViewProduct, setQuickViewProduct] = useState<ProductDTO | null>(null);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [compareItems, setCompareItems] = useState<ProductDTO[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const toggleCompare = (product: ProductDTO) => {
+    setCompareItems((prev) => {
+      if (prev.some((x) => x.id === product.id)) {
+        return prev.filter((x) => x.id !== product.id);
+      }
+      if (prev.length >= 3) {
+        notify(
+          lang === 'km' ? 'អាចប្រៀបធៀបបានអតិបរមា ៣ ម៉ូដែល' : 'Compare up to 3 models at a time',
+          'info'
+        );
+        return prev;
+      }
+      return [...prev, product];
+    });
+  };
 
   const q = searchParams.get('q') ?? '';
   const selectedCategory = searchParams.get('category') ?? defaultCategorySlug ?? '';
@@ -110,7 +132,19 @@ export function ShopPage({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setMobileFilterOpen(true)}
+            className="ios-press inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#14221B] px-3.5 py-2 text-xs font-bold text-[#34D399] lg:hidden"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            {lang === 'km' ? 'តម្រង' : 'Filters'}
+            {(selectedCategory || selectedBrand || minPrice || maxPrice) && (
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+            )}
+          </button>
+
           <label htmlFor="shop-sort-select" className="text-xs font-semibold text-[#A7B5AC]">
             {t.shop.sortLabel}
           </label>
@@ -166,8 +200,8 @@ export function ShopPage({
       )}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Filters sidebar */}
-        <aside className="space-y-6 lg:col-span-3">
+        {/* Desktop Filters sidebar (hidden on mobile; mobile uses Filter Sheet) */}
+        <aside className="hidden space-y-6 lg:col-span-3 lg:block">
           <div className="ios-card rounded-[24px] p-5">
             <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#34D399]">
               <SlidersHorizontal className="h-4 w-4" />
@@ -292,7 +326,13 @@ export function ShopPage({
             <>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((p) => (
-                  <ProductCard key={p.id} product={p} onQuickView={setQuickViewProduct} />
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    onQuickView={setQuickViewProduct}
+                    isCompared={compareItems.some((c) => c.id === p.id)}
+                    onToggleCompare={toggleCompare}
+                  />
                 ))}
               </div>
 
@@ -326,9 +366,140 @@ export function ShopPage({
         </div>
       </div>
 
+      {/* Mobile Filter Bottom Sheet */}
+      {mobileFilterOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-black/75 backdrop-blur-sm lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setMobileFilterOpen(false)}
+        >
+          <div
+            className="ios-card max-h-[85vh] w-full overflow-y-auto rounded-t-[28px] bg-[#0B1510]/98 p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#34D399]">
+                <SlidersHorizontal className="h-4 w-4" />
+                {t.shop.filterCategory}
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(false)}
+                className="rounded-full border border-white/15 p-1.5 text-white"
+                aria-label="Close Filters"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  updateParam('category', '');
+                  setMobileFilterOpen(false);
+                }}
+                className={`w-full rounded-xl px-3 py-2 text-left text-sm ${
+                  !selectedCategory ? 'bg-[#064E3B] font-bold text-[#34D399]' : 'text-[#A7B5AC]'
+                }`}
+              >
+                {t.shop.allProducts}
+              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    updateParam('category', cat.slug);
+                    setMobileFilterOpen(false);
+                  }}
+                  className={`w-full rounded-xl px-3 py-2 text-left text-sm ${
+                    selectedCategory === cat.slug
+                      ? 'bg-[#064E3B] font-bold text-[#34D399]'
+                      : 'text-white/90'
+                  }`}
+                >
+                  {pick(cat.nameKm, cat.nameEn)}
+                </button>
+              ))}
+            </div>
+
+            {brands.length > 0 && (
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <label className="mb-2 block text-xs font-bold uppercase text-[#34D399]">
+                  {t.shop.filterBrand}
+                </label>
+                <select
+                  value={selectedBrand}
+                  onChange={(e) => updateParam('brand', e.target.value)}
+                  className="ios-input w-full px-3 py-2 text-sm text-white"
+                >
+                  <option value="">{t.shop.allBrands}</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.slug}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileFilterOpen(false)}
+              className="ios-press mt-6 w-full rounded-full bg-[#10B981] py-3 text-sm font-extrabold text-[#050B08]"
+            >
+              {lang === 'km' ? 'បង្ហាញលទ្ធផល' : 'Apply Filters'} ({total})
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Side-by-Side Compare Dock */}
+      {compareItems.length > 0 && (
+        <div className="no-print fixed bottom-20 left-3 right-3 z-30 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-full ios-dock px-4 py-2.5 md:bottom-5">
+          <div className="flex min-w-0 items-center gap-2">
+            <Scale className="h-4 w-4 shrink-0 text-[#34D399]" />
+            <span className="truncate text-xs font-bold text-white">
+              {compareItems.length}/3 {lang === 'km' ? 'ម៉ូដែលប្រៀបធៀប' : 'comparing'}
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCompareItems([])}
+              className="rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-semibold text-[#A7B5AC] hover:text-white"
+            >
+              {lang === 'km' ? 'លុប' : 'Clear'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareOpen(true)}
+              className="ios-press rounded-full bg-[#10B981] px-4 py-1.5 text-xs font-extrabold text-[#050B08] hover:bg-[#34D399]"
+            >
+              {lang === 'km' ? 'ប្រៀបធៀបឥឡូវ' : 'Compare Now'}
+            </button>
+          </div>
+        </div>
+      )}
+
       <ProductQuickViewModal
         product={quickViewProduct}
         onClose={() => setQuickViewProduct(null)}
+      />
+
+      <CompareModal
+        products={compareItems}
+        open={compareOpen}
+        onClose={() => setCompareOpen(false)}
+        onRemove={(id) => {
+          setCompareItems((prev) => {
+            const next = prev.filter((x) => x.id !== id);
+            if (next.length === 0) setCompareOpen(false);
+            return next;
+          });
+        }}
       />
     </div>
   );

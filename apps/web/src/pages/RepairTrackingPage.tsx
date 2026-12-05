@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Clock, Printer, Search, Wrench } from 'lucide-react';
+import {
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  Package,
+  Printer,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Wrench
+} from 'lucide-react';
 import { REPAIR_STATUSES, type RepairBookingDTO } from '@vong/shared';
 import { ErrorState } from '../components/States';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -120,7 +130,7 @@ export function RepairTrackingPage() {
       {error && <ErrorState message={error} />}
 
       {booking && (
-        <div className="print-only space-y-6 rounded-2xl border border-[#10B981]/30 bg-[#101A15] p-6 sm:p-8">
+        <div className="print-only ios-card space-y-6 rounded-[28px] p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#34D399]">
@@ -133,7 +143,7 @@ export function RepairTrackingPage() {
             </div>
             <div className="flex items-center gap-3">
               <span
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
                   booking.status === 'CANCELLED'
                     ? 'bg-red-950 text-red-300'
                     : 'bg-[#064E3B] text-[#34D399]'
@@ -144,7 +154,7 @@ export function RepairTrackingPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="no-print inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:border-[#10B981]"
+                className="no-print ios-press inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white hover:border-[#10B981]"
               >
                 <Printer className="h-4 w-4" />
                 {t.buttons.printReceipt}
@@ -152,27 +162,70 @@ export function RepairTrackingPage() {
             </div>
           </div>
 
-          {/* Stepper */}
+          {/* Animated Visual Repair Progress Stepper */}
           {booking.status !== 'CANCELLED' && (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-              {progressSteps.map((st, idx) => {
-                const done = currentIdx >= idx;
-                return (
-                  <div
-                    key={st}
-                    className={`rounded-xl border p-2.5 text-center text-[11px] font-semibold ${
-                      done
-                        ? 'border-[#10B981] bg-[#064E3B]/70 text-white'
-                        : 'border-white/10 bg-[#050B08] text-[#A7B5AC]'
-                    }`}
-                  >
-                    <CheckCircle2
-                      className={`mx-auto mb-1 h-4 w-4 ${done ? 'text-[#34D399]' : 'text-white/20'}`}
-                    />
-                    {t.repairStatuses[st]}
-                  </div>
-                );
-              })}
+            <div className="rounded-2xl border border-white/10 bg-[#08100C]/80 p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between text-xs font-semibold text-[#A7B5AC]">
+                <span>{lang === 'km' ? 'វឌ្ឍនភាពជួសជុល' : 'Repair Progress'}</span>
+                <span className="font-bold text-[#34D399]">
+                  {Math.max(1, currentIdx + 1)} / {progressSteps.length}
+                </span>
+              </div>
+              <div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#34D399] transition-all duration-500"
+                  style={{
+                    width: `${
+                      currentIdx <= 0
+                        ? 14
+                        : Math.min(100, Math.round(((currentIdx + 1) / progressSteps.length) * 100))
+                    }%`
+                  }}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+                {progressSteps.map((st, idx) => {
+                  const done = currentIdx >= idx;
+                  const active = currentIdx === idx;
+                  const StepIcon =
+                    idx === 0
+                      ? ClipboardCheck
+                      : idx === 1
+                        ? Search
+                        : idx === 2
+                          ? Package
+                          : idx === 3
+                            ? Wrench
+                            : idx === 4
+                              ? ShieldCheck
+                              : idx === 5
+                                ? Sparkles
+                                : CheckCircle2;
+                  return (
+                    <div
+                      key={st}
+                      className={`rounded-2xl border p-2.5 text-center text-[11px] font-semibold transition ${
+                        active
+                          ? 'border-[#34D399] bg-[#064E3B] text-white shadow-[0_0_20px_rgba(16,185,129,0.28)]'
+                          : done
+                            ? 'border-[#10B981]/50 bg-[#064E3B]/55 text-white'
+                            : 'border-white/10 bg-[#050B08] text-[#A7B5AC]'
+                      }`}
+                    >
+                      <StepIcon
+                        className={`mx-auto mb-1.5 h-4 w-4 ${
+                          active
+                            ? 'animate-pulse text-[#34D399]'
+                            : done
+                              ? 'text-[#34D399]'
+                              : 'text-white/25'
+                        }`}
+                      />
+                      {t.repairStatuses[st]}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 

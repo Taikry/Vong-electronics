@@ -120,6 +120,103 @@
   display: none;
 }
 
+/* Crisp Showroom Light Mode Overrides (toggled via ThemeContext) */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f4f8f6;
+  color: #0b1711;
+}
+
+html[data-theme="light"] .bg-\[\#050B08\],
+html[data-theme="light"] .bg-\[\#050B08\]\/95,
+html[data-theme="light"] .bg-\[\#050B08\]\/98,
+html[data-theme="light"] .bg-\[\#040906\]\/90 {
+  background-color: #f4f8f6 !important;
+}
+
+html[data-theme="light"] .bg-\[\#08100C\],
+html[data-theme="light"] .bg-\[\#08100C\]\/90,
+html[data-theme="light"] .bg-\[\#08100C\]\/85,
+html[data-theme="light"] .bg-\[\#08100C\]\/80,
+html[data-theme="light"] .bg-\[\#101A15\],
+html[data-theme="light"] .bg-\[\#101A15\]\/40,
+html[data-theme="light"] .bg-\[\#101A15\]\/85,
+html[data-theme="light"] .bg-\[\#14221B\],
+html[data-theme="light"] .bg-\[\#14221B\]\/90,
+html[data-theme="light"] .bg-\[\#14221B\]\/95,
+html[data-theme="light"] .bg-\[\#122019\],
+html[data-theme="light"] .bg-\[\#0B1510\]\/98,
+html[data-theme="light"] .bg-\[\#07110C\]\/98 {
+  background-color: #ffffff !important;
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+html[data-theme="light"] .ios-glass,
+html[data-theme="light"] .glass-surface,
+html[data-theme="light"] .ios-dock {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(16, 185, 129, 0.22) !important;
+  box-shadow: 0 12px 32px -12px rgba(6, 78, 59, 0.16) !important;
+}
+
+html[data-theme="light"] .ios-card,
+html[data-theme="light"] .card-elevated {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  box-shadow: 0 16px 36px -18px rgba(6, 78, 59, 0.15) !important;
+}
+
+html[data-theme="light"] .ios-segmented {
+  background-color: #e6f2ec;
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+html[data-theme="light"] .ios-input {
+  background-color: #ffffff !important;
+  color: #0b1711 !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-white\/90 {
+  color: #0b1711 !important;
+}
+
+html[data-theme="light"] .text-\[\#A7B5AC\] {
+  color: #475d51 !important;
+}
+
+html[data-theme="light"] .text-\[\#34D399\] {
+  color: #059669 !important;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/5 {
+  border-color: rgba(6, 78, 59, 0.12) !important;
+}
+
+html[data-theme="light"] .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(6, 78, 59, 0.12) !important;
+}
+
+/* Preserve crisp white/light text inside dark badges, buttons & photo scrim overlays */
+html[data-theme="light"] .photo-overlay-light,
+html[data-theme="light"] .photo-overlay-light .text-white,
+html[data-theme="light"] .photo-overlay-light .text-\[\#A7B5AC\],
+html[data-theme="light"] .bg-\[\#064E3B\],
+html[data-theme="light"] .bg-\[\#064E3B\] .text-white,
+html[data-theme="light"] .bg-\[\#064E3B\]\/70,
+html[data-theme="light"] .bg-\[\#064E3B\]\/80,
+html[data-theme="light"] .bg-emerald-dark-keep {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .photo-overlay-light .text-\[\#34D399\] {
+  color: #34d399 !important;
+}
+
 @media print {
   body {
     background: #ffffff !important;

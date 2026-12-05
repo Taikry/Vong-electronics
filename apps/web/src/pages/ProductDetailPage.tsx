@@ -1,6 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Shield, ShoppingCart, Star, Zap } from 'lucide-react';
+import {
+  ArrowLeft,
+  BatteryCharging,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Disc,
+  Gauge,
+  Maximize2,
+  MessageCircle,
+  Navigation,
+  Phone,
+  Shield,
+  ShoppingCart,
+  Star,
+  X,
+  Zap,
+  ZoomIn,
+  ZoomOut
+} from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { ProductCard } from '../components/ProductCard';
 import { ErrorState, LoadingSkeleton } from '../components/States';
@@ -32,6 +52,37 @@ export function ProductDetailPage() {
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+
+  const specIcon = (keyEn: string) => {
+    const k = keyEn.toLowerCase();
+    if (k.includes('battery') || k.includes('rating')) return <BatteryCharging className="h-4 w-4 text-[#34D399]" />;
+    if (k.includes('motor') || k.includes('controller')) return <Cpu className="h-4 w-4 text-[#34D399]" />;
+    if (k.includes('speed')) return <Gauge className="h-4 w-4 text-[#34D399]" />;
+    if (k.includes('range')) return <Navigation className="h-4 w-4 text-[#34D399]" />;
+    if (k.includes('tire') || k.includes('brake')) return <Disc className="h-4 w-4 text-[#34D399]" />;
+    return <CheckCircle2 className="h-4 w-4 text-[#34D399]" />;
+  };
+
+  useEffect(() => {
+    if (!lightboxOpen || !data) return;
+    const imgs = data.product.images;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+        setZoomed(false);
+      }
+      if (e.key === 'ArrowRight' && imgs.length > 1) {
+        setSelectedImg((prev) => (prev + 1) % imgs.length);
+      }
+      if (e.key === 'ArrowLeft' && imgs.length > 1) {
+        setSelectedImg((prev) => (prev - 1 + imgs.length) % imgs.length);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen, data]);
 
   useEffect(() => {
     if (!slug) return;
@@ -123,10 +174,25 @@ export function ProductDetailPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Gallery */}
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl border border-[#10B981]/20 bg-[#101A15]">
-            <div className="aspect-[4/3] w-full">
+          <div className="ios-card overflow-hidden rounded-[24px] p-2">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#08100C]">
               {activeImage ? (
-                <img src={activeImage} alt={name} className="h-full w-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="relative block h-full w-full cursor-zoom-in"
+                  aria-label="Open fullscreen zoom gallery"
+                >
+                  <img
+                    src={activeImage}
+                    alt={name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="photo-overlay-light absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                    <Maximize2 className="h-3.5 w-3.5 text-[#34D399]" />
+                    {product.images.length > 1 ? `${selectedImg + 1}/${product.images.length}` : 'Zoom'}
+                  </span>
+                </button>
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-[#10B981]/50">
                   <Zap className="h-16 w-16" />
@@ -279,23 +345,35 @@ export function ProductDetailPage() {
 
       {/* Description & Technical Specs */}
       <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#10B981]/15 bg-[#101A15] p-6 lg:col-span-6">
+        <div className="ios-card rounded-[24px] p-6 lg:col-span-6">
           <h2 className="text-xl font-bold text-white">{t.shop.specifications}</h2>
           {product.specifications.length > 0 ? (
-            <dl className="mt-4 divide-y divide-white/10 text-sm">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {product.specifications.map((spec) => (
-                <div key={spec.id} className="grid grid-cols-2 gap-4 py-3">
-                  <dt className="font-medium text-[#A7B5AC]">{pick(spec.specKeyKm, spec.specKeyEn)}</dt>
-                  <dd className="font-semibold text-white">{pick(spec.specValueKm, spec.specValueEn)}</dd>
+                <div
+                  key={spec.id}
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#08100C]/80 p-3.5"
+                >
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#064E3B]/70">
+                    {specIcon(spec.specKeyEn)}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-[#A7B5AC]">
+                      {pick(spec.specKeyKm, spec.specKeyEn)}
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-white">
+                      {pick(spec.specValueKm, spec.specValueEn)}
+                    </p>
+                  </div>
                 </div>
               ))}
-            </dl>
+            </div>
           ) : (
             <p className="mt-4 text-sm text-[#A7B5AC]">{t.shop.noSpecs}</p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#10B981]/15 bg-[#101A15] p-6 lg:col-span-6">
+        <div className="ios-card rounded-[24px] p-6 lg:col-span-6">
           <h2 className="text-xl font-bold text-white">{t.home.reviewsTitle}</h2>
           {reviews.length > 0 ? (
             <div className="mt-4 space-y-4">
@@ -331,6 +409,117 @@ export function ProductDetailPage() {
             ))}
           </div>
         </section>
+      )}
+
+      {/* Mobile Sticky Action Bar */}
+      <div className="no-print fixed bottom-20 left-3 right-3 z-20 flex items-center justify-between gap-3 rounded-full ios-dock px-4 py-2.5 md:hidden">
+        <div className="min-w-0">
+          <p className="truncate text-xs font-bold text-white">{name}</p>
+          <p className="text-sm font-extrabold text-[#34D399]">
+            {isInquiryPrice ? t.shop.contactForPrice : formatPrice(product.effectivePriceUsd)}
+          </p>
+        </div>
+        {isInquiryPrice ? (
+          <a
+            href={settings.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ios-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#10B981] px-4 py-2 text-xs font-extrabold text-[#050B08]"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            Telegram
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled={outOfStock}
+            onClick={() => void handleAdd(false)}
+            className="ios-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#10B981] px-4 py-2 text-xs font-extrabold text-[#050B08] disabled:opacity-40"
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            {outOfStock ? t.shop.outOfStock : t.buttons.addToCart}
+          </button>
+        )}
+      </div>
+
+      {/* Fullscreen Lightbox Gallery Modal */}
+      {lightboxOpen && activeImage && (
+        <div
+          className="no-print fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            setLightboxOpen(false);
+            setZoomed(false);
+          }}
+        >
+          <div
+            className="mb-3 flex w-full max-w-5xl items-center justify-between gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="text-xs font-bold text-white/90">
+              {name} ({selectedImg + 1} / {product.images.length})
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setZoomed((z) => !z)}
+                className="rounded-full border border-white/20 bg-white/10 p-2 text-white hover:border-[#10B981]"
+                aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+              >
+                {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setZoomed(false);
+                }}
+                className="rounded-full border border-white/20 bg-white/10 p-2 text-white hover:border-[#10B981]"
+                aria-label="Close lightbox"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="relative flex max-h-[75vh] w-full max-w-5xl flex-1 items-center justify-center overflow-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeImage}
+              alt={name}
+              onClick={() => setZoomed((z) => !z)}
+              className={`max-h-[72vh] rounded-2xl object-contain transition-transform duration-300 ${
+                zoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'
+              }`}
+            />
+
+            {product.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedImg((prev) => (prev - 1 + product.images.length) % product.images.length)
+                  }
+                  aria-label="Previous image"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/75 p-3 text-white hover:border-[#10B981]"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImg((prev) => (prev + 1) % product.images.length)}
+                  aria-label="Next image"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/75 p-3 text-white hover:border-[#10B981]"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

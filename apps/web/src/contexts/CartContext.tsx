@@ -22,6 +22,9 @@ interface CartContextValue {
   appliedCoupon: string | null;
   loading: boolean;
   itemCount: number;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   refreshCart: (couponCode?: string) => Promise<void>;
   addItem: (productId: string, quantity?: number) => Promise<void>;
   updateQuantity: (productId: string, quantity: number) => Promise<void>;
@@ -44,6 +47,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [summary, setSummary] = useState<CartSummary>(EMPTY_SUMMARY);
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const applyPayload = (data: CartPayload) => {
     setItems(data.items);
@@ -68,12 +72,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     void refreshCart();
   }, [refreshCart]);
 
+  const openDrawer = () => setDrawerOpen(true);
+  const closeDrawer = () => setDrawerOpen(false);
+
   const addItem = async (productId: string, quantity = 1) => {
     const data = await apiRequest<CartPayload>('/cart/items', {
       method: 'POST',
       body: { productId, quantity }
     });
     applyPayload(data);
+    setDrawerOpen(true);
   };
 
   const updateQuantity = async (productId: string, quantity: number) => {
@@ -106,6 +114,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         appliedCoupon,
         loading,
         itemCount,
+        drawerOpen,
+        openDrawer,
+        closeDrawer,
         refreshCart,
         addItem,
         updateQuantity,

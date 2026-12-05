@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Eye, Images, MessageCircle, ShoppingCart, Zap } from 'lucide-react';
+import { Eye, Images, MessageCircle, Scale, ShoppingCart, Zap } from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -10,10 +10,17 @@ import { useI18n } from '../i18n';
 interface ProductCardProps {
   product: ProductDTO;
   onQuickView?: (product: ProductDTO) => void;
+  isCompared?: boolean;
+  onToggleCompare?: (product: ProductDTO) => void;
 }
 
-export function ProductCard({ product, onQuickView }: ProductCardProps) {
-  const { pick, t } = useI18n();
+export function ProductCard({
+  product,
+  onQuickView,
+  isCompared = false,
+  onToggleCompare
+}: ProductCardProps) {
+  const { lang, pick, t } = useI18n();
   const { formatPrice, formatBoth } = useCurrency();
   const { settings } = useSettings();
   const { addItem } = useCart();
@@ -71,7 +78,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         </Link>
 
         {/* Top-left Status Badges */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="photo-overlay-light pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {hasDiscount && (
             <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 text-[10px] font-extrabold text-[#050B08] shadow">
               SALE
@@ -90,23 +97,42 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           </span>
         </div>
 
-        {/* Top-right Quick View Button */}
-        {onQuickView && (
-          <button
-            type="button"
-            onClick={() => onQuickView(product)}
-            aria-label={`${t.shop.quickView}: ${name}`}
-            title={t.shop.quickView}
-            className="ios-press absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md transition hover:border-[#10B981] hover:text-[#34D399]"
-          >
-            <Eye className="h-3 w-3" />
-            <span className="hidden sm:inline">{t.shop.quickView}</span>
-          </button>
+        {/* Top-right Action Pills (Quick View + Compare) */}
+        {(onQuickView || onToggleCompare) && (
+          <div className="photo-overlay-light absolute right-3 top-3 flex items-center gap-1.5">
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={() => onToggleCompare(product)}
+                aria-label={lang === 'km' ? 'ប្រៀបធៀប' : 'Compare'}
+                title={lang === 'km' ? 'ប្រៀបធៀបម៉ូដែល' : 'Compare'}
+                className={`ios-press inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-bold backdrop-blur-md transition ${
+                  isCompared
+                    ? 'border-[#10B981] bg-[#10B981] text-[#050B08]'
+                    : 'border-white/15 bg-[#050B08]/80 text-white hover:border-[#10B981] hover:text-[#34D399]'
+                }`}
+              >
+                <Scale className="h-3 w-3" />
+              </button>
+            )}
+            {onQuickView && (
+              <button
+                type="button"
+                onClick={() => onQuickView(product)}
+                aria-label={`${t.shop.quickView}: ${name}`}
+                title={t.shop.quickView}
+                className="ios-press inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md transition hover:border-[#10B981] hover:text-[#34D399]"
+              >
+                <Eye className="h-3 w-3" />
+                <span className="hidden sm:inline">{t.shop.quickView}</span>
+              </button>
+            )}
+          </div>
         )}
 
         {/* Bottom-right Multi-Photo Count Badge */}
         {photoCount > 1 && (
-          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
+          <span className="photo-overlay-light pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
             <Images className="h-3 w-3 text-[#34D399]" />
             {photoCount}
           </span>

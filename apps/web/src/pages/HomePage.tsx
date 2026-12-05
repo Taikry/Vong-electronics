@@ -284,7 +284,7 @@ export function HomePage() {
                       </div>
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B08]/75 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
+                    <div className="photo-overlay-light absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
                       <div>
                         <h2 className="text-lg font-extrabold text-white sm:text-xl">
                           {pick(activeHeroBike.nameKm, activeHeroBike.nameEn)}
@@ -345,20 +345,29 @@ export function HomePage() {
                   </div>
                 </div>
 
-                {/* Carousel Dots */}
+                {/* Model Switcher Tabs */}
                 {featured.length > 1 && (
-                  <div className="mt-3 flex items-center justify-center gap-1.5">
-                    {featured.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setHeroIdx(idx)}
-                        aria-label={`Show ${pick(item.nameKm, item.nameEn)}`}
-                        className={`h-1.5 rounded-full transition-all ${
-                          idx === heroIdx ? 'w-6 bg-[#10B981]' : 'w-2 bg-white/20 hover:bg-white/40'
-                        }`}
-                      />
-                    ))}
+                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+                    {featured.map((item, idx) => {
+                      const shortModel = item.nameEn
+                        .replace(/BENLG|Electric Scooter|Electric Bicycle|Model/gi, '')
+                        .trim();
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setHeroIdx(idx)}
+                          aria-label={`Show ${pick(item.nameKm, item.nameEn)}`}
+                          className={`ios-press rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                            idx === heroIdx
+                              ? 'bg-[#10B981] text-[#050B08] shadow-sm'
+                              : 'border border-white/10 bg-[#08100C]/85 text-[#A7B5AC] hover:border-[#10B981]/45 hover:text-white'
+                          }`}
+                        >
+                          {shortModel || `#${idx + 1}`}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -497,6 +506,46 @@ export function HomePage() {
               <EmptyState title={t.shop.noProductsTitle} description={t.shop.noProductsDesc} />
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Real Store Showroom Photo Strip */}
+      <section className="mx-auto max-w-7xl px-4 py-14">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">
+              VONG ELECTRONICS • SHOWROOM
+            </span>
+            <h2 className="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl">
+              {lang === 'km'
+                ? 'រូបភាពជាក់ស្តែងពីហាង VONG ELECTRONICS'
+                : 'Inside Our Cambodia E-Bike Showroom'}
+            </h2>
+          </div>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#34D399] hover:underline"
+          >
+            {t.hero.ctaShop}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+            <Link
+              key={n}
+              to="/shop"
+              className="ios-card group aspect-[3/4] overflow-hidden rounded-[20px] p-1"
+            >
+              <img
+                src={`/images/showroom/${String(n).padStart(2, '0')}.jpg`}
+                alt={`VONG ELECTRONICS showroom ${n}`}
+                loading="lazy"
+                className="h-full w-full rounded-[16px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </Link>
+          ))}
         </div>
       </section>
 

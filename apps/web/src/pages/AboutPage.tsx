@@ -93,6 +93,19 @@ export function AboutPage() {
         </div>
       </div>
 
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+          <div key={n} className="ios-card aspect-[4/3] overflow-hidden rounded-[20px] p-1">
+            <img
+              src={`/images/showroom/${String(n).padStart(2, '0')}.jpg`}
+              alt={`VONG ELECTRONICS store showcase ${n}`}
+              loading="lazy"
+              className="h-full w-full rounded-[16px] object-cover"
+            />
+          </div>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-3">
         <Link to="/shop" className="rounded-xl bg-[#10B981] px-6 py-3 text-sm font-bold text-[#050B08]">
           {t.hero.ctaShop}

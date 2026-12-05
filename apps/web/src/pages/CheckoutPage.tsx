@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Printer, ShieldAlert } from 'lucide-react';
+import {
+  Banknote,
+  CheckCircle2,
+  Landmark,
+  Printer,
+  QrCode,
+  ShieldAlert,
+  Store,
+  Zap
+} from 'lucide-react';
 import { PAYMENT_METHODS, type OrderDTO, type PaymentMethod } from '@vong/shared';
 import { EmptyState } from '../components/States';
 import { useAuth } from '../contexts/AuthContext';
@@ -217,7 +226,7 @@ export function CheckoutPage() {
       <h1 className="mb-8 text-3xl font-extrabold text-white">{t.buttons.placeOrder}</h1>
 
       <form onSubmit={handleCheckout} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-6 rounded-2xl border border-[#10B981]/20 bg-[#101A15] p-6 lg:col-span-7">
+        <div className="ios-card space-y-6 rounded-[28px] p-6 sm:p-7 lg:col-span-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#A7B5AC]">
@@ -228,7 +237,7 @@ export function CheckoutPage() {
                 required
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#050B08] px-4 py-2.5 text-sm text-white"
+                className="ios-input w-full px-4 py-2.5 text-sm text-white"
               />
             </div>
             <div>
@@ -240,7 +249,7 @@ export function CheckoutPage() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#050B08] px-4 py-2.5 text-sm text-white"
+                className="ios-input w-full px-4 py-2.5 text-sm text-white"
               />
             </div>
           </div>
@@ -254,7 +263,7 @@ export function CheckoutPage() {
               required
               value={deliveryAddress}
               onChange={(e) => setDeliveryAddress(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-[#050B08] px-4 py-2.5 text-sm text-white"
+              className="ios-input w-full px-4 py-2.5 text-sm text-white"
             />
           </div>
 
@@ -267,38 +276,56 @@ export function CheckoutPage() {
               value={locationLink}
               onChange={(e) => setLocationLink(e.target.value)}
               placeholder="https://maps.app.goo.gl/..."
-              className="w-full rounded-xl border border-white/15 bg-[#050B08] px-4 py-2.5 text-sm text-white"
+              className="ios-input w-full px-4 py-2.5 text-sm text-white"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-[#A7B5AC]">
+            <label className="mb-2.5 block text-xs font-semibold text-[#A7B5AC]">
               {lang === 'km' ? 'វិធីបង់ប្រាក់ *' : 'Payment Method *'}
             </label>
-            <div className="space-y-2.5">
-              {PAYMENT_METHODS.map((pm) => (
-                <label
-                  key={pm}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm ${
-                    paymentMethod === pm
-                      ? 'border-[#10B981] bg-[#064E3B]/40 text-white'
-                      : 'border-white/10 bg-[#050B08] text-[#A7B5AC]'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    checked={paymentMethod === pm}
-                    onChange={() => setPaymentMethod(pm)}
-                    className="accent-[#10B981]"
-                  />
-                  <span className="font-semibold">{t.paymentMethods[pm]}</span>
-                </label>
-              ))}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {PAYMENT_METHODS.map((pm) => {
+                const selected = paymentMethod === pm;
+                const PmIcon =
+                  pm === 'COD'
+                    ? Banknote
+                    : pm === 'PAY_AT_STORE'
+                      ? Store
+                      : pm === 'ABA_TRANSFER'
+                        ? Landmark
+                        : QrCode;
+                return (
+                  <label
+                    key={pm}
+                    className={`ios-press flex cursor-pointer items-center gap-3 rounded-2xl border p-3.5 text-sm transition ${
+                      selected
+                        ? 'border-[#10B981] bg-[#064E3B] text-white shadow-[0_0_16px_rgba(16,185,129,0.2)]'
+                        : 'border-white/10 bg-[#08100C]/85 text-[#A7B5AC] hover:border-[#10B981]/40'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={selected}
+                      onChange={() => setPaymentMethod(pm)}
+                      className="sr-only"
+                    />
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                        selected ? 'bg-[#10B981] text-[#050B08]' : 'bg-[#101A15] text-[#34D399]'
+                      }`}
+                    >
+                      <PmIcon className="h-4 w-4" />
+                    </div>
+                    <span className="font-bold">{t.paymentMethods[pm]}</span>
+                  </label>
+                );
+              })}
             </div>
 
             {(paymentMethod === 'ABA_TRANSFER' || paymentMethod === 'KHQR_BAKONG') && (
-              <div className="mt-4 space-y-3 rounded-xl border border-[#10B981]/30 bg-[#14221B] p-4 text-xs">
+              <div className="mt-4 space-y-3 rounded-2xl border border-[#10B981]/30 bg-[#14221B] p-4 text-xs">
                 <div className="flex items-start gap-2 text-[#34D399]">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
@@ -322,7 +349,7 @@ export function CheckoutPage() {
                   placeholder={
                     lang === 'km' ? 'លេខយោងផ្ទេរប្រាក់ (ប្រសិនបើមាន)' : 'Transfer Reference ID (optional)'
                   }
-                  className="w-full rounded-xl border border-white/15 bg-[#050B08] px-3 py-2 text-sm text-white"
+                  className="ios-input w-full px-3 py-2 text-sm text-white"
                 />
               </div>
             )}
@@ -336,23 +363,34 @@ export function CheckoutPage() {
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-[#050B08] px-4 py-2.5 text-sm text-white"
+              className="ios-input w-full px-4 py-2.5 text-sm text-white"
             />
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-2xl border border-[#10B981]/25 bg-[#101A15] p-6">
+          <div className="ios-card rounded-[28px] p-6">
             <h2 className="text-lg font-bold text-white">
               {lang === 'km' ? 'ទំនិញក្នុងកន្ត្រក' : 'Items'}
             </h2>
             <div className="mt-4 space-y-3 divide-y divide-white/10 text-sm">
               {items.map((item) => (
-                <div key={item.id} className="flex justify-between pt-2.5">
-                  <span className="text-white">
-                    {pick(item.nameKm, item.nameEn)} × {item.quantity}
-                  </span>
-                  <span className="font-semibold text-[#34D399]">
+                <div key={item.id} className="flex items-center justify-between gap-3 pt-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#08100C]">
+                      {item.imageUrl ? (
+                        <img src={item.imageUrl} alt="" className="h-full w-full object-cover" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-[#34D399]/60">
+                          <Zap className="h-4 w-4" />
+                        </div>
+                      )}
+                    </div>
+                    <span className="truncate text-white">
+                      {pick(item.nameKm, item.nameEn)} × {item.quantity}
+                    </span>
+                  </div>
+                  <span className="shrink-0 font-semibold text-[#34D399]">
                     {formatPrice(item.lineTotalUsd)}
                   </span>
                 </div>
@@ -365,12 +403,12 @@ export function CheckoutPage() {
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
                 placeholder={lang === 'km' ? 'កូដបញ្ចុះតម្លៃ' : 'Discount code'}
-                className="flex-1 rounded-xl border border-white/15 bg-[#050B08] px-3 py-2 text-sm text-white uppercase"
+                className="ios-input flex-1 px-3 py-2 text-sm text-white uppercase"
               />
               <button
                 type="button"
                 onClick={() => void handleApplyCoupon()}
-                className="rounded-xl border border-[#10B981]/40 px-4 py-2 text-xs font-bold text-[#34D399]"
+                className="ios-press rounded-full border border-[#10B981]/40 px-4 py-2 text-xs font-bold text-[#34D399]"
               >
                 Apply
               </button>
@@ -403,7 +441,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 w-full rounded-xl bg-[#10B981] py-3.5 text-sm font-extrabold text-[#050B08] hover:bg-[#34D399] disabled:opacity-50"
+              className="ios-press mt-6 w-full rounded-full bg-[#10B981] py-3.5 text-sm font-extrabold text-[#050B08] hover:bg-[#34D399] disabled:opacity-50"
             >
               {submitting ? t.common.loading : t.buttons.placeOrder}
             </button>
