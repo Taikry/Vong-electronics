@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Film, Play, Wrench, Zap } from 'lucide-react';
+import { ExternalLink, Film, Pause, Play, Volume2, VolumeX, Wrench, Zap } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import { useI18n } from '../i18n';
 
@@ -46,6 +46,13 @@ function getFacebookEmbedUrl(raw: string): string | null {
   return null;
 }
 
+function formatVideoTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec <= 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
 export function VideoShowcaseCard({
   src,
   poster,
@@ -58,13 +65,38 @@ export function VideoShowcaseCard({
   kind,
   orientation = 'portrait'
 }: VideoCardProps) {
-  const [started, setStarted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
   const ytEmbed = getYouTubeEmbedUrl(src);
   const fbEmbed = getFacebookEmbedUrl(src);
   const isPortrait = orientation === 'portrait' && !ytEmbed;
 
+  const togglePlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      void el.play();
+    } else {
+      el.pause();
+    }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
+  };
+
+  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
   return (
-    <article className="ios-card flex flex-col overflow-hidden rounded-[26px] p-3.5 sm:p-4">
+    <article className="ios-card group flex flex-col overflow-hidden rounded-[26px] p-3.5 sm:p-4">
       <div
         className={`relative overflow-hidden rounded-[20px] border border-white/10 bg-[#050B08] ${
           isPortrait ? 'aspect-[9/15]' : 'aspect-video'
@@ -87,22 +119,74 @@ export function VideoShowcaseCard({
             allowFullScreen
           />
         ) : (
-          <video
-            src={src}
-            poster={poster}
-            controls
-            playsInline
-            preload="metadata"
-            onPlay={() => setStarted(true)}
-            className="h-full w-full object-contain bg-black"
-          />
-        )}
+          <>
+            <video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              playsInline
+              preload="metadata"
+              onClick={togglePlay}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              onEnded={() => setPlaying(false)}
+              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+              onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+              className="h-full w-full cursor-pointer object-cover bg-black"
+            />
 
-        {!ytEmbed && !fbEmbed && !started && (
-          <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050B08]/80 px-3 py-1 text-[11px] font-bold text-[#34D399] backdrop-blur-md">
-            {kind === 'ebike' ? <Zap className="h-3.5 w-3.5" /> : <Wrench className="h-3.5 w-3.5" />}
-            {badge}
-          </div>
+            {/* Top-left Reels Pill Badge */}
+            <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050B08]/80 px-3 py-1 text-[11px] font-bold text-[#34D399] backdrop-blur-md">
+              {kind === 'ebike' ? <Zap className="h-3.5 w-3.5" /> : <Wrench className="h-3.5 w-3.5" />}
+              {badge}
+            </div>
+
+            {/* Center Reels Glass Play Overlay */}
+            {!playing && (
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={`Play ${title}`}
+                className="ios-press absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34D399]/50 bg-[#050B08]/75 text-[#34D399] shadow-[0_0_30px_rgba(16,185,129,0.35)] backdrop-blur-xl transition hover:scale-105 hover:bg-[#10B981] hover:text-[#050B08]"
+              >
+                <Play className="ml-0.5 h-6 w-6 fill-current" />
+              </button>
+            )}
+
+            {/* Custom Reels Bottom Bar */}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-2.5 pt-8">
+              <div className="mb-2 h-1 w-full overflow-hidden rounded-full bg-white/20">
+                <div
+                  className="h-full rounded-full bg-[#10B981] transition-[width] duration-150"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-white">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  aria-label={playing ? 'Pause' : 'Play'}
+                  className="ios-press inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 backdrop-blur-md hover:border-[#10B981]"
+                >
+                  {playing ? <Pause className="h-3 w-3 text-[#34D399]" /> : <Play className="h-3 w-3 text-[#34D399]" />}
+                  <span>
+                    {formatVideoTime(currentTime)}
+                    {duration > 0 ? ` / ${formatVideoTime(duration)}` : ''}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? 'Unmute' : 'Mute'}
+                  className="ios-press flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md hover:border-[#10B981] hover:text-[#34D399]"
+                >
+                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </div>
+          </>
         )}
       </div>
 

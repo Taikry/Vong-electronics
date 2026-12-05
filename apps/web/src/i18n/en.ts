@@ -111,7 +111,10 @@ export const enDictionary: TranslationDictionary = {
     relatedProducts: 'Related Products',
     sku: 'SKU',
     contactForPrice: 'Contact for Price',
-    inquireToOrder: 'Please call 098578910 or message us on Telegram for pricing and availability.'
+    inquireToOrder: 'Please call 098578910 or message us on Telegram for pricing and availability.',
+    quickView: 'Quick View',
+    viewDetails: 'Full Details',
+    photosCount: 'photos'
   },
   repairCategories: {
     BATTERY_INSPECTION: 'Battery Inspection',

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, Phone, ShoppingBag, ShoppingCart, Wrench } from 'lucide-react';
+import { Home, MessageCircle, ShoppingBag, ShoppingCart, Wrench } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useI18n } from '../i18n';
@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 export function MobileContactBar() {
   const { settings } = useSettings();
   const { itemCount } = useCart();
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
 
   return (
     <nav
@@ -49,7 +49,7 @@ export function MobileContactBar() {
           }
         >
           <Wrench className="h-4 w-4" />
-          <span className="mt-0.5 truncate">{t.nav.repairServices}</span>
+          <span className="mt-0.5 truncate">{lang === 'km' ? 'កក់ជួសជុល' : 'Repair'}</span>
         </NavLink>
 
         <NavLink
@@ -70,11 +70,13 @@ export function MobileContactBar() {
         </NavLink>
 
         <a
-          href={`tel:${settings.phone}`}
+          href={settings.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="ios-press flex flex-col items-center justify-center rounded-[20px] py-1.5 text-[#34D399]"
         >
-          <Phone className="h-4 w-4" />
-          <span className="mt-0.5 truncate">{t.buttons.callNow}</span>
+          <MessageCircle className="h-4 w-4" />
+          <span className="mt-0.5 truncate">Telegram</span>
         </a>
       </div>
     </nav>

@@ -1,25 +1,39 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, ShoppingCart, Zap } from 'lucide-react';
+import { Eye, Images, MessageCircle, ShoppingCart, Zap } from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useToast } from '../contexts/ToastContext';
 import { useI18n } from '../i18n';
 
-export function ProductCard({ product }: { product: ProductDTO }) {
+interface ProductCardProps {
+  product: ProductDTO;
+  onQuickView?: (product: ProductDTO) => void;
+}
+
+export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { pick, t } = useI18n();
   const { formatPrice, formatBoth } = useCurrency();
+  const { settings } = useSettings();
   const { addItem } = useCart();
   const { notify } = useToast();
 
   const name = pick(product.nameKm, product.nameEn);
   const categoryName = pick(product.category.nameKm, product.category.nameEn);
   const primaryImage = product.images[0]?.url;
+  const photoCount = product.images.length;
   const hasDiscount =
     product.salePriceUsd !== null && product.salePriceUsd < product.regularPriceUsd;
   const isInquiryPrice = product.effectivePriceUsd <= 0;
   const dual = formatBoth(product.effectivePriceUsd);
   const outOfStock = product.stockQuantity <= 0;
+
+  // Compact technical highlight pills (avoid repeating Model if already shown in title)
+  const specPills = product.specifications
+    .filter((s) => !s.specKeyEn.toLowerCase().includes('model'))
+    .slice(0, 3)
+    .map((s) => pick(s.specValueKm, s.specValueEn));
 
   const handleAdd = async () => {
     try {
@@ -32,55 +46,98 @@ export function ProductCard({ product }: { product: ProductDTO }) {
 
   return (
     <article className="ios-card group flex flex-col overflow-hidden rounded-[24px] p-3">
-      <Link
-        to={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden rounded-[18px] bg-[#0B140F]"
-      >
-        {primaryImage ? (
-          <img
-            src={primaryImage}
-            alt={name}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#A7B5AC]">
-            <Zap className="h-10 w-10 text-[#10B981]/60" />
-            <span className="text-xs tracking-wider uppercase">{product.sku}</span>
-          </div>
-        )}
+      {/* Studio Pedestal Photo Frame */}
+      <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-b from-[#1A2D23] via-[#111E17] to-[#08100C] p-1.5">
+        <Link
+          to={`/products/${product.slug}`}
+          className="relative block aspect-[4/3] overflow-hidden rounded-[14px] bg-[#08100C]"
+        >
+          {primaryImage ? (
+            <img
+              src={primaryImage}
+              alt={name}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#A7B5AC]">
+              <Zap className="h-10 w-10 text-[#10B981]/60" />
+              <span className="text-xs tracking-wider uppercase">{product.sku}</span>
+            </div>
+          )}
 
-        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+          {/* Subtle dark vignette overlay softening light/studio photo edges */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B08]/55 via-transparent to-[#050B08]/20" />
+        </Link>
+
+        {/* Top-left Status Badges */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {hasDiscount && (
-            <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 text-[11px] font-bold text-[#050B08]">
+            <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 text-[10px] font-extrabold text-[#050B08] shadow">
               SALE
             </span>
           )}
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md ${
+            className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-md ${
               outOfStock
-                ? 'bg-red-950/80 text-red-300 border border-red-500/30'
+                ? 'border border-red-500/30 bg-red-950/85 text-red-300'
                 : product.stockQuantity <= product.lowStockThreshold
-                  ? 'bg-amber-950/80 text-amber-300 border border-amber-500/30'
-                  : 'bg-[#050B08]/75 text-[#34D399] border border-white/15'
+                  ? 'border border-amber-500/30 bg-amber-950/85 text-amber-300'
+                  : 'border border-white/15 bg-[#050B08]/80 text-[#34D399]'
             }`}
           >
             {outOfStock ? t.shop.outOfStock : t.shop.inStock}
           </span>
         </div>
-      </Link>
 
-      <div className="flex flex-1 flex-col px-1.5 pt-3.5 pb-1">
+        {/* Top-right Quick View Button */}
+        {onQuickView && (
+          <button
+            type="button"
+            onClick={() => onQuickView(product)}
+            aria-label={`${t.shop.quickView}: ${name}`}
+            title={t.shop.quickView}
+            className="ios-press absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md transition hover:border-[#10B981] hover:text-[#34D399]"
+          >
+            <Eye className="h-3 w-3" />
+            <span className="hidden sm:inline">{t.shop.quickView}</span>
+          </button>
+        )}
+
+        {/* Bottom-right Multi-Photo Count Badge */}
+        {photoCount > 1 && (
+          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#050B08]/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
+            <Images className="h-3 w-3 text-[#34D399]" />
+            {photoCount}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col px-1.5 pt-3 pb-1">
         <div className="mb-1 flex items-center justify-between gap-2 text-xs text-[#A7B5AC]">
           <span className="truncate">{categoryName}</span>
           {product.brand && (
-            <span className="shrink-0 font-semibold text-[#34D399]">{product.brand.name}</span>
+            <span className="shrink-0 font-bold text-[#34D399]">{product.brand.name}</span>
           )}
         </div>
 
         <Link to={`/products/${product.slug}`} className="transition-colors group-hover:text-[#34D399]">
           <h3 className="line-clamp-2 text-base font-bold text-white">{name}</h3>
         </Link>
+
+        {/* Compact Spec Chips */}
+        {specPills.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {specPills.map((val, i) => (
+              <span
+                key={i}
+                className="max-w-[140px] truncate rounded-full border border-white/10 bg-[#08100C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#A7B5AC]"
+              >
+                {val}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="mt-auto pt-3.5">
           {isInquiryPrice ? (
@@ -92,13 +149,23 @@ export function ProductCard({ product }: { product: ProductDTO }) {
               </div>
               <p className="mt-0.5 text-xs text-[#A7B5AC]">098578910 • Telegram</p>
 
-              <Link
-                to={`/products/${product.slug}`}
-                className="ios-press mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-[#10B981]/40 bg-[#064E3B]/70 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#10B981] hover:text-[#050B08]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t.buttons.contactUs}
-              </Link>
+              <div className="mt-3 flex gap-2">
+                <a
+                  href={settings.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ios-press flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#064E3B]/80 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#10B981] hover:text-[#050B08]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Telegram
+                </a>
+                <Link
+                  to={`/products/${product.slug}`}
+                  className="ios-press flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-bold text-white transition hover:border-[#10B981]"
+                >
+                  {t.shop.viewDetails}
+                </Link>
+              </div>
             </>
           ) : (
             <>

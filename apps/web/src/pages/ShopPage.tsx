@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import type { BrandDTO, CategoryDTO, ProductDTO } from '@vong/shared';
 import { ProductCard } from '../components/ProductCard';
+import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
 import { EmptyState, ErrorState, ProductGridSkeleton } from '../components/States';
 import { VideoShowcaseCard } from '../components/VideoShowcase';
 import { useSettings } from '../contexts/SettingsContext';
@@ -34,6 +35,7 @@ export function ShopPage({
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductDTO | null>(null);
 
   const q = searchParams.get('q') ?? '';
   const selectedCategory = searchParams.get('category') ?? defaultCategorySlug ?? '';
@@ -290,7 +292,7 @@ export function ShopPage({
             <>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <ProductCard key={p.id} product={p} onQuickView={setQuickViewProduct} />
                 ))}
               </div>
 
@@ -323,6 +325,11 @@ export function ShopPage({
           )}
         </div>
       </div>
+
+      <ProductQuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }

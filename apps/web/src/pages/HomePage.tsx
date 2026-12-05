@@ -5,7 +5,10 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
+  Eye,
   MapPin,
   MessageCircle,
   Phone,
@@ -17,8 +20,10 @@ import {
 import { DEFAULT_PRODUCT_CATEGORIES, REPAIR_CATEGORIES, type ProductDTO } from '@vong/shared';
 import { BrandLogo } from '../components/BrandLogo';
 import { ProductCard } from '../components/ProductCard';
+import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
 import { EmptyState, ProductGridSkeleton } from '../components/States';
 import { DualVideoShowcaseSection } from '../components/VideoShowcase';
+import { useCurrency } from '../contexts/CurrencyContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useI18n } from '../i18n';
 import { apiRequest } from '../lib/api';
@@ -35,6 +40,7 @@ interface VerifiedReviewItem {
 
 export function HomePage() {
   const { lang, pick, t } = useI18n();
+  const { formatPrice, formatBoth } = useCurrency();
   const { settings } = useSettings();
 
   const [featured, setFeatured] = useState<ProductDTO[]>([]);
@@ -43,6 +49,19 @@ export function HomePage() {
   const [reviews, setReviews] = useState<VerifiedReviewItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductDTO | null>(null);
+
+  useEffect(() => {
+    if (featured.length <= 1 || heroPaused) return;
+    const timer = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % featured.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [featured.length, heroPaused]);
+
+  const activeHeroBike = featured[heroIdx % Math.max(1, featured.length)] ?? null;
 
   useEffect(() => {
     let active = true;
@@ -128,31 +147,33 @@ export function HomePage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#10B981]/15 bg-[#050B08] py-16 sm:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(#10B981_1px,transparent_1px)] [background-size:28px_28px]" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:grid-cols-12">
+      <section className="relative overflow-hidden border-b border-[#10B981]/15 bg-[#050B08] py-12 sm:py-16 lg:py-20">
+        <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(#10B981_1px,transparent_1px)] [background-size:28px_28px]" />
+        <div className="pointer-events-none absolute -right-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[#10B981]/15 blur-[110px]" />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="lg:col-span-6"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#064E3B]/50 px-3.5 py-1 text-xs font-semibold text-[#34D399]">
               <Zap className="h-3.5 w-3.5" />
               {t.hero.badge}
             </span>
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               {lang === 'en' ? t.hero.titleEn : t.hero.titleKm}
             </h1>
             <p className="mt-3 text-sm font-bold tracking-wider text-[#34D399] uppercase sm:text-base">
               {lang === 'en' ? t.hero.titleKm : t.hero.titleEn}
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A7B5AC] sm:text-lg">
+            <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-[#A7B5AC] sm:text-lg">
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/shop"
                 className="ios-press inline-flex items-center gap-2 rounded-full bg-[#10B981] px-6 py-3.5 text-sm font-extrabold text-[#050B08] shadow-lg transition hover:bg-[#34D399]"
@@ -174,78 +195,210 @@ export function HomePage() {
                 {t.hero.ctaTrackRepair}
               </Link>
             </div>
+
+            {/* Quick Category Pills */}
+            <div className="mt-7 flex flex-wrap gap-2">
+              {DEFAULT_PRODUCT_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  to={
+                    ['electric-bicycles', 'batteries', 'spare-parts', 'accessories'].includes(cat.slug)
+                      ? `/${cat.slug}`
+                      : `/shop?category=${cat.slug}`
+                  }
+                  className="ios-press rounded-full border border-white/10 bg-[#101A15]/85 px-3.5 py-1.5 text-xs font-semibold text-[#A7B5AC] transition hover:border-[#10B981]/50 hover:text-[#34D399]"
+                >
+                  {pick(cat.nameKm, cat.nameEn)}
+                </Link>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Hero Engineering Showcase Card (iOS Frosted Card) */}
+          {/* Hero Flagship EV Showcase Carousel */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5"
+            className="lg:col-span-6"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
           >
-            <div className="ios-card rounded-[28px] p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#34D399]">
-                    VONG ELECTRONICS
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-white">
-                    {lang === 'km' ? 'សេវាកម្ម និងប្រភេទផលិតផលសំខាន់ៗ' : 'Core Sales & Service Pillars'}
-                  </p>
+            {activeHeroBike ? (
+              <div className="ios-card relative overflow-hidden rounded-[28px] p-4 sm:p-5">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <BrandLogo variant="icon" />
+                    <div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#064E3B] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#34D399]">
+                        <Zap className="h-3 w-3" />
+                        {lang === 'km' ? 'ម៉ូដែលពិសេស Flagship' : 'Flagship Spotlight'}
+                      </span>
+                      <p className="mt-0.5 text-xs font-semibold text-[#A7B5AC]">
+                        {activeHeroBike.brand?.name || 'VONG ELECTRONICS'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {featured.length > 1 && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroIdx((prev) => (prev - 1 + featured.length) % featured.length)
+                        }
+                        aria-label="Previous flagship model"
+                        className="ios-press flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#08100C] text-white hover:border-[#10B981] hover:text-[#34D399]"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <span className="min-w-[38px] text-center text-xs font-bold text-[#A7B5AC]">
+                        {heroIdx + 1}/{featured.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setHeroIdx((prev) => (prev + 1) % featured.length)}
+                        aria-label="Next flagship model"
+                        className="ios-press flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#08100C] text-white hover:border-[#10B981] hover:text-[#34D399]"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <BrandLogo variant="icon" />
-              </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {DEFAULT_PRODUCT_CATEGORIES.map((cat) => (
+                {/* Flagship Bike Frame */}
+                <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-[#172B21] via-[#101C16] to-[#08100C] p-2">
                   <Link
-                    key={cat.slug}
-                    to={
-                      ['electric-bicycles', 'batteries', 'spare-parts', 'accessories'].includes(cat.slug)
-                        ? `/${cat.slug}`
-                        : `/shop?category=${cat.slug}`
-                    }
-                    className="ios-press group rounded-[18px] border border-white/10 bg-[#08100C]/80 p-3.5 transition hover:border-[#10B981]/60"
+                    to={`/products/${activeHeroBike.slug}`}
+                    className="relative block aspect-[16/10] overflow-hidden rounded-[16px] bg-[#08100C]"
                   >
-                    <p className="text-sm font-bold text-white group-hover:text-[#34D399]">
-                      {pick(cat.nameKm, cat.nameEn)}
-                    </p>
-                    <p className="mt-1 text-xs text-[#A7B5AC]">
-                      {cat.children?.length ?? 0}{' '}
-                      {lang === 'km' ? 'ប្រភេទរង' : 'subcategories'}
-                    </p>
+                    {activeHeroBike.images[0]?.url ? (
+                      <img
+                        src={activeHeroBike.images[0].url}
+                        alt={pick(activeHeroBike.nameKm, activeHeroBike.nameEn)}
+                        className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-[#34D399]/50">
+                        <Zap className="h-14 w-14" />
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B08]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
+                      <div>
+                        <h2 className="text-lg font-extrabold text-white sm:text-xl">
+                          {pick(activeHeroBike.nameKm, activeHeroBike.nameEn)}
+                        </h2>
+                        <p className="text-xs text-[#A7B5AC]">
+                          {pick(activeHeroBike.category.nameKm, activeHeroBike.category.nameEn)}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-[#10B981]/40 bg-[#050B08]/85 px-3 py-1.5 text-right backdrop-blur-md">
+                        <div className="text-base font-extrabold text-[#34D399]">
+                          {activeHeroBike.effectivePriceUsd > 0
+                            ? formatPrice(activeHeroBike.effectivePriceUsd)
+                            : t.shop.contactForPrice}
+                        </div>
+                        {activeHeroBike.effectivePriceUsd > 0 && (
+                          <div className="text-[10px] text-[#A7B5AC]">
+                            {formatBoth(activeHeroBike.effectivePriceUsd).usd} •{' '}
+                            {formatBoth(activeHeroBike.effectivePriceUsd).khr}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </Link>
-                ))}
-              </div>
+                </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-white/10 bg-[#050B08]/90 px-4 py-3 text-xs">
-                <a
-                  href={`tel:${settings.phone}`}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#34D399]"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  {settings.phone}
-                </a>
-                <a
-                  href={settings.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#34D399]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#10B981]" />
-                  Telegram
-                </a>
-                <a
-                  href={settings.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#34D399]"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-[#10B981]" />
-                  Google Maps
-                </a>
+                {/* Flagship Spec Pills */}
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeHeroBike.specifications
+                      .filter((s) => !s.specKeyEn.toLowerCase().includes('model'))
+                      .slice(0, 4)
+                      .map((spec) => (
+                        <span
+                          key={spec.id}
+                          className="rounded-full border border-[#10B981]/25 bg-[#08100C]/90 px-2.5 py-1 text-[11px] font-semibold text-white"
+                        >
+                          {pick(spec.specValueKm, spec.specValueEn)}
+                        </span>
+                      ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setQuickViewProduct(activeHeroBike)}
+                      className="ios-press inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#10B981]"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-[#34D399]" />
+                      {t.shop.quickView}
+                    </button>
+                    <Link
+                      to={`/products/${activeHeroBike.slug}`}
+                      className="ios-press inline-flex items-center gap-1 rounded-full bg-[#10B981] px-3.5 py-1.5 text-xs font-extrabold text-[#050B08] hover:bg-[#34D399]"
+                    >
+                      {t.shop.viewDetails}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Carousel Dots */}
+                {featured.length > 1 && (
+                  <div className="mt-3 flex items-center justify-center gap-1.5">
+                    {featured.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setHeroIdx(idx)}
+                        aria-label={`Show ${pick(item.nameKm, item.nameEn)}`}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === heroIdx ? 'w-6 bg-[#10B981]' : 'w-2 bg-white/20 hover:bg-white/40'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
+            ) : (
+              <div className="ios-card rounded-[28px] p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#34D399]">
+                      VONG ELECTRONICS
+                    </p>
+                    <p className="mt-1 text-lg font-bold text-white">
+                      {lang === 'km' ? 'សេវាកម្ម និងប្រភេទផលិតផលសំខាន់ៗ' : 'Core Sales & Service Pillars'}
+                    </p>
+                  </div>
+                  <BrandLogo variant="icon" />
+                </div>
+
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  {DEFAULT_PRODUCT_CATEGORIES.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      to={
+                        ['electric-bicycles', 'batteries', 'spare-parts', 'accessories'].includes(cat.slug)
+                          ? `/${cat.slug}`
+                          : `/shop?category=${cat.slug}`
+                      }
+                      className="ios-press group rounded-[18px] border border-white/10 bg-[#08100C]/80 p-3.5 transition hover:border-[#10B981]/60"
+                    >
+                      <p className="text-sm font-bold text-white group-hover:text-[#34D399]">
+                        {pick(cat.nameKm, cat.nameEn)}
+                      </p>
+                      <p className="mt-1 text-xs text-[#A7B5AC]">
+                        {cat.children?.length ?? 0}{' '}
+                        {lang === 'km' ? 'ប្រភេទរង' : 'subcategories'}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
@@ -276,7 +429,7 @@ export function HomePage() {
         ) : featured.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} onQuickView={setQuickViewProduct} />
             ))}
           </div>
         ) : (
@@ -310,7 +463,7 @@ export function HomePage() {
             ) : popular.length > 0 ? (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {popular.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <ProductCard key={p.id} product={p} onQuickView={setQuickViewProduct} />
                 ))}
               </div>
             ) : (
@@ -337,7 +490,7 @@ export function HomePage() {
             ) : batteriesAcc.length > 0 ? (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {batteriesAcc.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <ProductCard key={p.id} product={p} onQuickView={setQuickViewProduct} />
                 ))}
               </div>
             ) : (
@@ -441,35 +594,99 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Verified Customer Reviews (Zero fake reviews) */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <h2 className="text-2xl font-extrabold text-white">{t.home.reviewsTitle}</h2>
-        <div className="mt-6">
-          {reviews.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {reviews.map((rev) => (
-                <div
-                  key={rev.id}
-                  className="rounded-2xl border border-[#10B981]/20 bg-[#14221B] p-5"
-                >
-                  <div className="flex items-center gap-1 text-[#34D399]">
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-white">{rev.comment}</p>
-                  <p className="mt-4 text-xs font-semibold text-[#A7B5AC]">
-                    {rev.customerName}
-                    {rev.product ? ` — ${pick(rev.product.nameKm, rev.product.nameEn)}` : ''}
-                  </p>
+      {/* Verified Customer Reviews OR Store Trust Strip (Zero fake reviews) */}
+      {reviews.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-4 py-14">
+          <h2 className="text-2xl font-extrabold text-white">{t.home.reviewsTitle}</h2>
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {reviews.map((rev) => (
+              <div
+                key={rev.id}
+                className="ios-card rounded-[24px] p-5"
+              >
+                <div className="flex items-center gap-1 text-[#34D399]">
+                  {Array.from({ length: rev.rating }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
                 </div>
-              ))}
+                <p className="mt-3 text-sm leading-relaxed text-white">{rev.comment}</p>
+                <p className="mt-4 text-xs font-semibold text-[#A7B5AC]">
+                  {rev.customerName}
+                  {rev.product ? ` — ${pick(rev.product.nameKm, rev.product.nameEn)}` : ''}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section className="mx-auto max-w-7xl px-4 py-12">
+          <div className="ios-card rounded-[28px] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#34D399]">
+                  <ShieldCheck className="h-4 w-4" />
+                  VONG ELECTRONICS • CAMBODIA
+                </span>
+                <h2 className="mt-1.5 text-xl font-extrabold text-white sm:text-2xl">
+                  {lang === 'km'
+                    ? 'ទំនាក់ទំនង និងទីតាំងហាងផ្ទាល់'
+                    : 'Direct Store Channels & Verified Service Center'}
+                </h2>
+              </div>
+              <Link
+                to="/repairs/track"
+                className="ios-press rounded-full border border-[#10B981]/45 bg-[#064E3B]/70 px-4 py-2 text-xs font-bold text-[#34D399] hover:bg-[#10B981] hover:text-[#050B08]"
+              >
+                {t.hero.ctaTrackRepair}
+              </Link>
             </div>
-          ) : (
-            <EmptyState title={t.home.reviewsTitle} description={t.home.reviewsEmpty} />
-          )}
-        </div>
-      </section>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <a
+                href={`tel:${settings.phone}`}
+                className="ios-press rounded-[20px] border border-white/10 bg-[#08100C]/85 p-4 transition hover:border-[#10B981]/60"
+              >
+                <Phone className="h-5 w-5 text-[#34D399]" />
+                <p className="mt-3 text-xs font-semibold text-[#A7B5AC]">{t.buttons.callNow}</p>
+                <p className="mt-0.5 text-base font-extrabold text-white">{settings.phone}</p>
+              </a>
+
+              <a
+                href={settings.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-press rounded-[20px] border border-white/10 bg-[#08100C]/85 p-4 transition hover:border-[#10B981]/60"
+              >
+                <MessageCircle className="h-5 w-5 text-[#34D399]" />
+                <p className="mt-3 text-xs font-semibold text-[#A7B5AC]">Telegram</p>
+                <p className="mt-0.5 text-base font-extrabold text-white">@kreusna4015</p>
+              </a>
+
+              <a
+                href={settings.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-press rounded-[20px] border border-white/10 bg-[#08100C]/85 p-4 transition hover:border-[#10B981]/60"
+              >
+                <MapPin className="h-5 w-5 text-[#34D399]" />
+                <p className="mt-3 text-xs font-semibold text-[#A7B5AC]">{t.buttons.maps}</p>
+                <p className="mt-0.5 text-base font-extrabold text-white">
+                  {lang === 'km' ? 'បើកមើលទីតាំងហាង' : 'Open Store Location'}
+                </p>
+              </a>
+
+              <Link
+                to="/repairs/book"
+                className="ios-press rounded-[20px] border border-white/10 bg-[#08100C]/85 p-4 transition hover:border-[#10B981]/60"
+              >
+                <Wrench className="h-5 w-5 text-[#34D399]" />
+                <p className="mt-3 text-xs font-semibold text-[#A7B5AC]">{t.nav.repairServices}</p>
+                <p className="mt-0.5 text-base font-extrabold text-white">{t.buttons.bookRepair}</p>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQ + Direct Contact Banner */}
       <section className="border-t border-white/5 bg-[#101A15]/40 py-14">
@@ -557,6 +774,11 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <ProductQuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </>
   );
 }

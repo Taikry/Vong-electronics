@@ -111,7 +111,10 @@ export const kmDictionary = {
     relatedProducts: 'ផលិតផលពាក់ព័ន្ធ',
     sku: 'លេខកូដទំនិញ (SKU)',
     contactForPrice: 'សាកសួរតម្លៃ',
-    inquireToOrder: 'សូមទំនាក់ទំនង 098578910 ឬឆាត Telegram ដើម្បីសាកសួរតម្លៃ និងបញ្ជាទិញ។'
+    inquireToOrder: 'សូមទំនាក់ទំនង 098578910 ឬឆាត Telegram ដើម្បីសាកសួរតម្លៃ និងបញ្ជាទិញ។',
+    quickView: 'មើលរហ័ស',
+    viewDetails: 'មើលព័ត៌មានលម្អិត',
+    photosCount: 'រូបភាព'
   },
   repairCategories: {
     BATTERY_INSPECTION: 'ពិនិត្យអាគុយ',
