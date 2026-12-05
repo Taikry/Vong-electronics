@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_PRODUCT_CATEGORIES, REPAIR_CATEGORIES, type ProductDTO } from '@vong/shared';
 import { BrandLogo } from '../components/BrandLogo';
+import { FounderCard } from '../components/FounderCard';
 import { ProductCard } from '../components/ProductCard';
 import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
 import { RevealBlock, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
@@ -915,6 +916,13 @@ export function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Developer & Founder Section */}
+      <section className="mx-auto max-w-7xl px-4 py-10">
+        <RevealBlock>
+          <FounderCard />
+        </RevealBlock>
       </section>
 
       <ProductQuickViewModal

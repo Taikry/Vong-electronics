@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BatteryCharging, ShieldCheck, Wrench } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { FounderCard } from '../components/FounderCard';
 import { useSettings } from '../contexts/SettingsContext';
 import { useI18n } from '../i18n';
 import { SeoHead } from '../lib/seo';
@@ -105,6 +106,8 @@ export function AboutPage() {
           </div>
         ))}
       </div>
+
+      <FounderCard />
 
       <div className="flex flex-wrap gap-3">
         <Link to="/shop" className="rounded-xl bg-[#10B981] px-6 py-3 text-sm font-bold text-[#050B08]">

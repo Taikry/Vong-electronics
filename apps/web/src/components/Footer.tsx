@@ -114,7 +114,25 @@ export function Footer() {
       </div>
 
       <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-6 text-xs text-[#A7B5AC] sm:flex-row">
-        <p>© {new Date().getFullYear()} {settings.businessName}. Cambodia.</p>
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+          <p>© {new Date().getFullYear()} {settings.businessName}. Cambodia.</p>
+          <a
+            href="https://www.facebook.com/share/1EHHBwnawD/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ios-press inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#101A15] px-2.5 py-1 text-[11px] font-semibold text-white hover:border-cyan-300"
+          >
+            <img
+              src="/images/heng-taikry.jpg"
+              alt="Heng Taikry"
+              className="h-4 w-4 rounded-full object-cover"
+            />
+            <span>
+              {lang === 'km' ? 'អភិវឌ្ឍដោយ' : 'Built by'}{' '}
+              <strong className="text-cyan-300">Heng Taikry</strong>
+            </span>
+          </a>
+        </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link to="/about" className="hover:text-white">{t.nav.about}</Link>
           <Link to="/privacy-policy" className="hover:text-white">
