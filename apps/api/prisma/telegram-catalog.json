@@ -1769,5 +1769,529 @@
         "specValueEn": "Digital Display"
       }
     ]
+  },
+  {
+    "sku": "VE-FB-TNEH12-40",
+    "slug": "tianneng-tneh12-40-black-gold-battery",
+    "nameKm": "អាគុយ TIANNENG Black Gold TNEH12-40 (12V 40Ah)",
+    "nameEn": "TIANNENG TNEH12-40 Deep Cycle Black Gold Battery (12V 40Ah)",
+    "shortDescKm": "អាគុយស្ងួតគុណភាពខ្ពស់ TIANNENG Deep Cycle Black Gold Battery (AGM GEL) 12V 40Ah សម្រាប់កង់ និងម៉ូតូអគ្គិសនី។",
+    "shortDescEn": "TIANNENG TNEH12-40 Super Cycle Life Deep Cycle Black Gold AGM GEL 12V 40Ah VRLA Battery.",
+    "categorySlug": "lead-acid-batteries",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": true,
+    "stockQuantity": 8,
+    "imageUrls": [
+      "/images/parts/tianneng-tneh12-40-12v-40ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "TNEH12-40",
+        "specValueEn": "TNEH12-40"
+      },
+      {
+        "specKeyKm": "វ៉ុល / កម្លាំង",
+        "specKeyEn": "Voltage & Capacity",
+        "specValueKm": "12V 40Ah (C20 to 1.80Vpc@25°C)",
+        "specValueEn": "12V 40Ah (C20 to 1.80Vpc@25°C)"
+      },
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "AGM GEL VRLA (Black Gold Deep Cycle)",
+        "specValueEn": "AGM GEL VRLA (Black Gold Deep Cycle)"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក (Cycle)",
+        "specKeyEn": "Cycle Use Voltage",
+        "specValueKm": "14.6V ~ 14.8V",
+        "specValueEn": "14.6V ~ 14.8V"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក (Standby)",
+        "specKeyEn": "Standby Voltage",
+        "specValueKm": "13.6V ~ 13.8V",
+        "specValueEn": "13.6V ~ 13.8V"
+      },
+      {
+        "specKeyKm": "ចរន្តសាកដំបូង",
+        "specKeyEn": "Initial Current",
+        "specValueKm": "4.3A ~ 4.8A",
+        "specValueEn": "4.3A ~ 4.8A"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-6DZF203",
+    "slug": "tianneng-a-plus-6-dzf-20-3-battery",
+    "nameKm": "អាគុយ TIANNENG A+ 6-DZF-20.3 (12V 20.3Ah)",
+    "nameEn": "TIANNENG A+ Lead-Acid Battery (6-DZF-20.3)",
+    "shortDescKm": "អាគុយ TIANNENG A+ All-Round Premium Quality Plus ម៉ូដែល 6-DZF-20.3 សម្រាប់កង់អាគុយ និងម៉ូតូអាគុយ។",
+    "shortDescEn": "TIANNENG A+ All-Round Premium Quality Plus model 6-DZF-20.3 (12V 20.3Ah) electric bicycle battery.",
+    "categorySlug": "lead-acid-batteries",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 10,
+    "imageUrls": [
+      "/images/parts/tianneng-6-dzf-20-3-12v-20ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "6-DZF-20.3 (A+ Premium)",
+        "specValueEn": "6-DZF-20.3 (A+ Premium)"
+      },
+      {
+        "specKeyKm": "វ៉ុល / កម្លាំង",
+        "specKeyEn": "Battery Rating",
+        "specValueKm": "12V 20.3Ah",
+        "specValueEn": "12V 20.3Ah"
+      },
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Valve-Regulated Lead-Acid"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-EVE32140",
+    "slug": "eve-32140-15ah-lifepo4-cell",
+    "nameKm": "ថ្មលីចូម EVE 32140 15Ah (LiFePO4 Cell)",
+    "nameEn": "EVE 32140 15Ah LiFePO4 Cylindrical Battery Cell",
+    "shortDescKm": "គ្រាប់ថ្មលីចូមម៉ាក EVE 32140 15Ah ប្រភេទ LiFePO4 សម្រាប់ដំឡើងអាគុយកង់អាគុយ និងម៉ូតូអគ្គិសនី។",
+    "shortDescEn": "Genuine EVE 32140 15Ah cylindrical LiFePO4 cell for custom electric bicycle & scooter battery packs.",
+    "categorySlug": "lithium-batteries",
+    "brand": {
+      "slug": "eve",
+      "name": "EVE"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": true,
+    "stockQuantity": 20,
+    "imageUrls": [
+      "/images/parts/eve-32140-15ah-lifepo4/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក / ម៉ូដែល",
+        "specKeyEn": "Brand / Model",
+        "specValueKm": "EVE 32140",
+        "specValueEn": "EVE 32140"
+      },
+      {
+        "specKeyKm": "ទំហំស្តុកថាមពល",
+        "specKeyEn": "Capacity",
+        "specValueKm": "15Ah",
+        "specValueEn": "15Ah"
+      },
+      {
+        "specKeyKm": "ប្រភេទគីមី",
+        "specKeyEn": "Chemistry",
+        "specValueKm": "LiFePO4 Cylindrical Cell",
+        "specValueEn": "LiFePO4 Cylindrical Cell"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-EVE21700-50E",
+    "slug": "eve-inr21700-50e-3-7v-5000mah",
+    "nameKm": "ថ្មលីចូម EVE Grade A 21700 50E 3.7V 5000mAh",
+    "nameEn": "EVE INR21700-50E 3.7V 5000mAh Grade A Lithium Cell",
+    "shortDescKm": "ថ្មលីចូម EVE Grade A 21700 50E កម្លាំង 3.7V 5000mAh សម្រាប់ផ្សំកញ្ចប់អាគុយកង់អាគុយ។",
+    "shortDescEn": "EVE INR21700-50E Grade A 3.6V/3.7V 5000mAh (15A continuous discharge) lithium-ion cell.",
+    "categorySlug": "lithium-batteries",
+    "brand": {
+      "slug": "eve",
+      "name": "EVE"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 30,
+    "imageUrls": [
+      "/images/parts/eve-21700-50e-5000mah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "EVE INR21700-50E (Grade A)",
+        "specValueEn": "EVE INR21700-50E (Grade A)"
+      },
+      {
+        "specKeyKm": "វ៉ុល",
+        "specKeyEn": "Nominal Voltage",
+        "specValueKm": "3.6V / 3.7V (Max 4.2V)",
+        "specValueEn": "3.6V / 3.7V (Max 4.2V)"
+      },
+      {
+        "specKeyKm": "ទំហំស្តុកថាមពល",
+        "specKeyEn": "Capacity",
+        "specValueKm": "5000mAh (Min 4900mAh)",
+        "specValueEn": "5000mAh (Min 4900mAh)"
+      },
+      {
+        "specKeyKm": "ចរន្តបញ្ចេញអតិបរមា",
+        "specKeyEn": "Max Continuous Discharge",
+        "specValueKm": "15A",
+        "specValueEn": "15A"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-PACK-72V25AH",
+    "slug": "replacement-battery-pack-72v-25ah",
+    "nameKm": "ឈុតអាគុយផ្លាស់ប្តូរ 72V 25Ah សម្រាប់ម៉ូតូអាគុយ",
+    "nameEn": "72V 25Ah Electric Scooter Replacement Battery Pack",
+    "shortDescKm": "ឈុតអាគុយ 72V 25Ah សម្រាប់ផ្លាស់ប្តូរ និងដំឡើងជូនម៉ូតូអាគុយនៅហាង VONG ELECTRONICS។",
+    "shortDescEn": "Complete 72V 25Ah replacement battery pack upgrade with store installation & testing.",
+    "categorySlug": "replacement-batteries",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/parts/lithium-pack-72v-25ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "កម្លាំងវ៉ុល និងអំពែ",
+        "specKeyEn": "Battery Rating",
+        "specValueKm": "72V 25Ah",
+        "specValueEn": "72V 25Ah"
+      },
+      {
+        "specKeyKm": "សេវាកម្ម",
+        "specKeyEn": "Service",
+        "specValueKm": "ផ្លាស់ប្តូរ និងតេស្តនៅហាង",
+        "specValueEn": "In-store replacement & testing"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-BMS-PACK",
+    "slug": "smart-bms-portable-lithium-pack",
+    "nameKm": "កញ្ចប់អាគុយលីចូម និងប្រអប់ការពារ BMS (Oyika Style)",
+    "nameEn": "Portable Lithium Battery Pack with Smart BMS Housing",
+    "shortDescKm": "កញ្ចប់អាគុយលីចូមប្រើសំបកការពារ និង Smart BMS សម្រាប់ផ្លាស់ប្តូរឬដាក់អាគុយសាគួរម៉ូតូអគ្គិសនី។",
+    "shortDescEn": "Portable swap-style lithium battery pack with integrated BMS in protective blue housing.",
+    "categorySlug": "lithium-batteries",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 4,
+    "imageUrls": [
+      "/images/parts/smart-bms-lithium-pack/01.jpg",
+      "/images/parts/smart-bms-lithium-pack/02.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Type",
+        "specValueKm": "Portable Lithium Pack + BMS",
+        "specValueEn": "Portable Lithium Pack + BMS"
+      },
+      {
+        "specKeyKm": "ប្រព័ន្ធការពារ",
+        "specKeyEn": "Protection",
+        "specValueKm": "Smart BMS + ប្រអប់ការពារ",
+        "specValueEn": "Integrated BMS + Protective Case"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-DIY-KIT",
+    "slug": "diy-lithium-battery-builder-kit",
+    "nameKm": "សម្ភារៈរៀបអាគុយលីចូម DIY (#LithiumBuilder)",
+    "nameEn": "DIY Lithium Battery Pack Assembly Kit",
+    "shortDescKm": "គ្រឿងបន្លាស់មូលដ្ឋាន និងសម្ភារៈការពារសម្រាប់អ្នកចង់រៀបដំឡើងអាគុយលីចូមដោយខ្លួនឯង។",
+    "shortDescEn": "Starter insulation sheets, connectors, and assembly supplies for DIY lithium pack building.",
+    "categorySlug": "battery-accessories",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 10,
+    "imageUrls": [
+      "/images/parts/diy-lithium-builder-kit/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Application",
+        "specValueKm": "សម្ភារៈរៀបអាគុយលីចូម",
+        "specValueEn": "Lithium Battery Pack Assembly"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-HALL-PCB",
+    "slug": "hub-motor-hall-sensor-pcb",
+    "nameKm": "បន្ទះសេនស័រម៉ូទ័រ (Hub Motor Hall Sensor PCB 5-Wire)",
+    "nameEn": "EV Hub Motor Hall Sensor PCB Board (5-Wire)",
+    "shortDescKm": "បន្ទះ Hall Sensor ម៉ូទ័រកង់អាគុយ 5 ខ្សែ សម្រាប់ជួសជុលបញ្ហាម៉ូទ័រកន្ត្រាក់ ឬមិនវិល។",
+    "shortDescEn": "Replacement 5-wire Hall sensor circuit board for brushless hub motor stuttering & sensor repairs.",
+    "categorySlug": "electric-motors",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 15,
+    "imageUrls": [
+      "/images/parts/hub-motor-hall-sensor-pcb/01.jpg",
+      "/images/parts/hub-motor-hall-sensor-pcb/02.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Part Type",
+        "specValueKm": "Hall Sensor PCB Module",
+        "specValueEn": "Hall Sensor PCB Module"
+      },
+      {
+        "specKeyKm": "ខ្សែភ្លើង",
+        "specKeyEn": "Wiring",
+        "specValueKm": "5-Wire Connector (Hall + Temp/GND/VCC)",
+        "specValueEn": "5-Wire Connector (Hall + Temp/GND/VCC)"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-VOLT-LCD",
+    "slug": "battery-capacity-voltage-lcd-meter",
+    "nameKm": "កុងទ័របង្ហាញភាគរយ និងវ៉ុលអាគុយ (Digital LCD Meter)",
+    "nameEn": "Digital Battery Capacity & Voltage LCD Indicator",
+    "shortDescKm": "អេក្រង់ LCD ភ្លើងបៃតងសម្រាប់បង្ហាញកម្រិតថ្ម (%) និងវ៉ុលអាគុយ ប្រើខ្សែ 2-Pin។",
+    "shortDescEn": "Backlit green LCD battery percentage & voltage meter module with 2-pin connector.",
+    "categorySlug": "display-panels",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 15,
+    "imageUrls": [
+      "/images/parts/battery-voltage-lcd-meter/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Green Backlit LCD (% & Voltage)",
+        "specValueEn": "Green Backlit LCD (% & Voltage)"
+      },
+      {
+        "specKeyKm": "ដំណភ្ជាប់",
+        "specKeyEn": "Connector",
+        "specValueKm": "2-Pin Power Harness",
+        "specValueEn": "2-Pin Power Harness"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-SPEEDO-LCD",
+    "slug": "ev-digital-speedometer-display",
+    "nameKm": "កុងទ័រល្បឿនឌីជីថលម៉ូតូអាគុយ (Digital Speedometer)",
+    "nameEn": "Electric Scooter Digital Speedometer Cluster",
+    "shortDescKm": "អេក្រង់កុងទ័រឌីជីថលបង្ហាញល្បឿន គីឡូម៉ែត្រ និងកម្រិតភ្លើងវ៉ុលសម្រាប់ម៉ូតូអគ្គិសនី។",
+    "shortDescEn": "Digital dashboard speedometer cluster displaying real-time speed, odometer, and battery voltage.",
+    "categorySlug": "display-panels",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 8,
+    "imageUrls": [
+      "/images/parts/ev-digital-speedometer-display/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Display Type",
+        "specValueKm": "LED Digital Instrument Cluster",
+        "specValueEn": "LED Digital Instrument Cluster"
+      },
+      {
+        "specKeyKm": "ការបង្ហាញ",
+        "specKeyEn": "Readouts",
+        "specValueKm": "ល្បឿន, ចម្ងាយ និងវ៉ុលអាគុយ",
+        "specValueEn": "Speed, Odometer & Voltage"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-BUZZER",
+    "slug": "ev-horn-alarm-buzzer",
+    "nameKm": "ស៊ីផ្លេ និងកណ្តឹងប្រកាសអាសន្នកង់អាគុយ (Horn / Buzzer)",
+    "nameEn": "Electric Bicycle Horn & Alarm Buzzer Module",
+    "shortDescKm": "ស៊ីផ្លេ និងកណ្តឹងប្រកាសអាសន្នជំនួសសម្រាប់កង់អាគុយ និងស្គូតឺអគ្គិសនី។",
+    "shortDescEn": "Replacement electric bicycle/scooter warning horn & alarm buzzer with plug-in connector.",
+    "categorySlug": "electrical-wiring",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 12,
+    "imageUrls": [
+      "/images/parts/ev-alarm-horn-buzzer/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Part Type",
+        "specValueKm": "Horn / Alarm Buzzer",
+        "specValueEn": "Horn / Alarm Buzzer"
+      },
+      {
+        "specKeyKm": "ដំណភ្ជាប់",
+        "specKeyEn": "Connector",
+        "specValueKm": "2-Pin Plug",
+        "specValueEn": "2-Pin Plug"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-BRAKE-SHOE",
+    "slug": "ev-drum-brake-shoes-set",
+    "nameKm": "ស្បែកហ្វ្រាំងកង់អាគុយ និងម៉ូតូអាគុយ (Drum Brake Shoes)",
+    "nameEn": "Electric Bicycle & Scooter Drum Brake Shoes",
+    "shortDescKm": "ស្បែកហ្វ្រាំងជំនួសគុណភាពល្អសម្រាប់កង់អាគុយ និងម៉ូតូអាគុយ ជួយបង្កើនសុវត្ថិភាពពេលបើកបរ។",
+    "shortDescEn": "Heavy-duty replacement drum brake shoes for electric bicycles and e-scooters.",
+    "categorySlug": "brake-systems",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 20,
+    "imageUrls": [
+      "/images/parts/ev-drum-brake-shoes/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Brake Type",
+        "specValueKm": "Drum Brake Shoes (ស្បែកហ្វ្រាំងស្គរ)",
+        "specValueEn": "Drum Brake Shoes"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-LED-SIGNAL",
+    "slug": "ev-led-turn-signal-lights",
+    "nameKm": "ភ្លើងស៊ីញ៉ូ LED ម៉ូដែលថ្មីសម្រាប់កង់២ និងកង់៣អគ្គិសនី",
+    "nameEn": "2-Wheel & 3-Wheel EV LED Turn Signal Indicator Lights",
+    "shortDescKm": "ភ្លើងស៊ីញ៉ូ LED ម៉ូដែលថ្មីពន្លឺភ្លឺច្បាស់ សម្រាប់កង់អគ្គិសនី កង់២ និងកង់៣អគ្គិសនី។",
+    "shortDescEn": "New-model LED turn signal indicator lights compatible with 2-wheel & 3-wheel electric vehicles.",
+    "categorySlug": "lights",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 20,
+    "imageUrls": [
+      "/images/parts/ev-led-turn-signal-lights/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ប្រភេទភ្លើង",
+        "specKeyEn": "Light Type",
+        "specValueKm": "LED Turn Signal Indicator",
+        "specValueEn": "LED Turn Signal Indicator"
+      },
+      {
+        "specKeyKm": "ភាពឆបគ្នា",
+        "specKeyEn": "Compatibility",
+        "specValueKm": "កង់២ និងកង់៣អគ្គិសនី",
+        "specValueEn": "2-Wheel & 3-Wheel EVs"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-KW341",
+    "slug": "konnwei-kw341-battery-tester",
+    "nameKm": "ឧបករណ៍តេស្តអាគុយ KONNWEI KW341 Battery Tester",
+    "nameEn": "KONNWEI KW341 Digital Battery Analyzer & Tester",
+    "shortDescKm": "ម៉ាស៊ីនតេស្តសុខភាពអាគុយ KONNWEI KW341 សម្រាប់វាស់វ៉ុល ចរន្ត និងកម្រិតខូចខាតអាគុយ។",
+    "shortDescEn": "KONNWEI KW341 digital battery analyzer for checking battery voltage, health, and internal resistance.",
+    "categorySlug": "battery-accessories",
+    "brand": {
+      "slug": "konnwei",
+      "name": "KONNWEI"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 4,
+    "imageUrls": [
+      "/images/parts/konnwei-kw341-battery-tester/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក / ម៉ូដែល",
+        "specKeyEn": "Brand / Model",
+        "specValueKm": "KONNWEI KW341",
+        "specValueEn": "KONNWEI KW341"
+      },
+      {
+        "specKeyKm": "មុខងារ",
+        "specKeyEn": "Function",
+        "specValueKm": "តេស្តសុខភាព និងវ៉ុលអាគុយ",
+        "specValueEn": "Digital Battery Health & Voltage Testing"
+      }
+    ]
+  },
+  {
+    "sku": "VE-FB-SOLDER-120W",
+    "slug": "digital-soldering-iron-120w-kit",
+    "nameKm": "ក្បាលផ្សារឌីជីថល 120W 220V (180°C–500°C) + ឈុតក្បាល ៥",
+    "nameEn": "120W 220V Digital Temperature Control Soldering Iron Kit",
+    "shortDescKm": "ក្បាលផ្សារកម្លាំង 120W មានអេក្រង់កំណត់កម្តៅ 180°C–500°C ភ្ជាប់មកជាមួយក្បាលផ្សារ 5 និងជើងទម្រ។",
+    "shortDescEn": "120W 220V digital LCD temperature-controlled soldering iron (180°C–500°C) with 5 tips & stand.",
+    "categorySlug": "other-accessories",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 6,
+    "imageUrls": [
+      "/images/parts/digital-soldering-iron-120w/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "កម្លាំងភ្លើង",
+        "specKeyEn": "Power / Voltage",
+        "specValueKm": "120W / 220V",
+        "specValueEn": "120W / 220V"
+      },
+      {
+        "specKeyKm": "កម្រិតកម្តៅ",
+        "specKeyEn": "Temperature Range",
+        "specValueKm": "180°C – 500°C (Digital LCD)",
+        "specValueEn": "180°C – 500°C (Digital LCD)"
+      },
+      {
+        "specKeyKm": "សម្ភារៈភ្ជាប់មកជាមួយ",
+        "specKeyEn": "Included",
+        "specValueKm": "ក្បាលផ្សារ 5 និងជើងទម្រ",
+        "specValueEn": "5 Soldering Tips + Stand"
+      }
+    ]
   }
 ]
