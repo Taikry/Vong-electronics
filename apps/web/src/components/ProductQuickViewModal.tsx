@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -82,8 +83,11 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
       aria-label={name}
       onClick={onClose}
     >
-      <div
-        className="ios-card relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] bg-[#0B1510]/98 p-4 sm:p-6"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="ios-card ev-glow-rim relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] bg-[#0B1510]/98 p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -265,7 +269,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

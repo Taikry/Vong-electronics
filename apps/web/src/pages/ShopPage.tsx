@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Scale, SlidersHorizontal, X } from 'lucide-react';
 import type { BrandDTO, CategoryDTO, ProductDTO } from '@vong/shared';
 import { CompareModal } from '../components/CompareModal';
+import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { ProductCard } from '../components/ProductCard';
 import { ProductQuickViewModal } from '../components/ProductQuickViewModal';
 import { EmptyState, ErrorState, ProductGridSkeleton } from '../components/States';
@@ -324,17 +325,18 @@ export function ShopPage({
             <EmptyState title={t.shop.noProductsTitle} description={t.shop.noProductsDesc} />
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <StaggerGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((p) => (
-                  <ProductCard
-                    key={p.id}
-                    product={p}
-                    onQuickView={setQuickViewProduct}
-                    isCompared={compareItems.some((c) => c.id === p.id)}
-                    onToggleCompare={toggleCompare}
-                  />
+                  <StaggerItem key={p.id}>
+                    <ProductCard
+                      product={p}
+                      onQuickView={setQuickViewProduct}
+                      isCompared={compareItems.some((c) => c.id === p.id)}
+                      onToggleCompare={toggleCompare}
+                    />
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGrid>
 
               {totalPages > 1 && (
                 <div className="mt-8 flex justify-center gap-2">
@@ -458,9 +460,9 @@ export function ShopPage({
 
       {/* Floating Side-by-Side Compare Dock */}
       {compareItems.length > 0 && (
-        <div className="no-print fixed bottom-20 left-3 right-3 z-30 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-full ios-dock px-4 py-2.5 md:bottom-5">
+        <div className="no-print ev-glow-rim fixed bottom-20 left-3 right-3 z-30 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-full ios-dock px-4 py-2.5 md:bottom-5">
           <div className="flex min-w-0 items-center gap-2">
-            <Scale className="h-4 w-4 shrink-0 text-[#34D399]" />
+            <Scale className="h-4 w-4 shrink-0 text-cyan-300" />
             <span className="truncate text-xs font-bold text-white">
               {compareItems.length}/3 {lang === 'km' ? 'ម៉ូដែលប្រៀបធៀប' : 'comparing'}
             </span>
@@ -476,7 +478,7 @@ export function ShopPage({
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="ios-press rounded-full bg-[#10B981] px-4 py-1.5 text-xs font-extrabold text-[#050B08] hover:bg-[#34D399]"
+              className="ios-press ev-btn-gradient rounded-full px-4 py-1.5 text-xs font-extrabold"
             >
               {lang === 'km' ? 'ប្រៀបធៀបឥឡូវ' : 'Compare Now'}
             </button>

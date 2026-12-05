@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, ShoppingCart, Trash2, X, Zap } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -48,8 +49,11 @@ export function CartDrawer() {
       aria-label={t.nav.cart}
       onClick={closeDrawer}
     >
-      <aside
-        className="ios-glass flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#07110C]/98 shadow-2xl"
+      <motion.aside
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+        className="ios-glass flex h-full w-full max-w-md flex-col border-l border-cyan-400/20 bg-[#07110C]/98 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -210,7 +214,7 @@ export function CartDrawer() {
             </div>
           </div>
         )}
-      </aside>
+      </motion.aside>
     </div>
   );
 }

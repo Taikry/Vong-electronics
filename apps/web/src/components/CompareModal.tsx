@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, Scale, Trash2, X, Zap } from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -48,8 +49,11 @@ export function CompareModal({ products, open, onClose, onRemove }: CompareModal
       aria-label={lang === 'km' ? 'ប្រៀបធៀបផលិតផល' : 'Compare Products'}
       onClick={onClose}
     >
-      <div
-        className="ios-card relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-[28px] bg-[#0B1510]/98 p-4 sm:p-6"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="ios-card ev-glow-rim relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-[28px] bg-[#0B1510]/98 p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -190,7 +194,7 @@ export function CompareModal({ products, open, onClose, onRemove }: CompareModal
             </tbody>
           </table>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

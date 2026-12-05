@@ -36,11 +36,20 @@ export function ProductCard({
   const dual = formatBoth(product.effectivePriceUsd);
   const outOfStock = product.stockQuantity <= 0;
 
-  // Compact technical highlight pills (avoid repeating Model if already shown in title)
+  // Color-coded technical highlight pills
   const specPills = product.specifications
     .filter((s) => !s.specKeyEn.toLowerCase().includes('model'))
     .slice(0, 3)
-    .map((s) => pick(s.specValueKm, s.specValueEn));
+    .map((s) => {
+      const key = s.specKeyEn.toLowerCase();
+      const tone =
+        key.includes('motor') || key.includes('watt')
+          ? 'border-amber-400/35 bg-amber-500/12 text-amber-300'
+          : key.includes('battery') || key.includes('rating') || key.includes('controller')
+            ? 'border-cyan-400/35 bg-cyan-500/12 text-cyan-300'
+            : 'border-emerald-400/35 bg-emerald-500/12 text-[#34D399]';
+      return { val: pick(s.specValueKm, s.specValueEn), tone };
+    });
 
   const handleAdd = async () => {
     try {
@@ -80,8 +89,13 @@ export function ProductCard({
         {/* Top-left Status Badges */}
         <div className="photo-overlay-light pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {hasDiscount && (
-            <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 text-[10px] font-extrabold text-[#050B08] shadow">
+            <span className="rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-2.5 py-0.5 text-[10px] font-extrabold text-[#050B08] shadow">
               SALE
+            </span>
+          )}
+          {product.isFeatured && !hasDiscount && (
+            <span className="rounded-full bg-gradient-to-r from-[#10B981] to-[#06B6D4] px-2.5 py-0.5 text-[10px] font-extrabold text-[#04100B] shadow">
+              HOT
             </span>
           )}
           <span
@@ -90,7 +104,7 @@ export function ProductCard({
                 ? 'border border-red-500/30 bg-red-950/85 text-red-300'
                 : product.stockQuantity <= product.lowStockThreshold
                   ? 'border border-amber-500/30 bg-amber-950/85 text-amber-300'
-                  : 'border border-white/15 bg-[#050B08]/80 text-[#34D399]'
+                  : 'border border-cyan-400/25 bg-[#050B08]/80 text-[#34D399]'
             }`}
           >
             {outOfStock ? t.shop.outOfStock : t.shop.inStock}
@@ -151,15 +165,15 @@ export function ProductCard({
           <h3 className="line-clamp-2 text-base font-bold text-white">{name}</h3>
         </Link>
 
-        {/* Compact Spec Chips */}
+        {/* Color-Coded Spec Chips */}
         {specPills.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {specPills.map((val, i) => (
+            {specPills.map((pill, i) => (
               <span
                 key={i}
-                className="max-w-[140px] truncate rounded-full border border-white/10 bg-[#08100C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#A7B5AC]"
+                className={`max-w-[140px] truncate rounded-full border px-2 py-0.5 text-[10px] font-bold ${pill.tone}`}
               >
-                {val}
+                {pill.val}
               </span>
             ))}
           </div>
@@ -169,7 +183,7 @@ export function ProductCard({
           {isInquiryPrice ? (
             <>
               <div className="flex items-baseline gap-2">
-                <span className="text-lg font-extrabold text-[#34D399]">
+                <span className="text-lg font-extrabold text-cyan-300">
                   {t.shop.contactForPrice}
                 </span>
               </div>
@@ -180,9 +194,9 @@ export function ProductCard({
                   href={settings.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ios-press flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#064E3B]/80 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#10B981] hover:text-[#050B08]"
+                  className="ios-press flex flex-1 items-center justify-center gap-1.5 rounded-full border border-cyan-400/45 bg-gradient-to-r from-[#064E3B] to-[#0E7490] px-3 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-3.5 w-3.5 text-cyan-300" />
                   Telegram
                 </a>
                 <Link
@@ -196,7 +210,7 @@ export function ProductCard({
           ) : (
             <>
               <div className="flex items-baseline gap-2">
-                <span className="text-xl font-extrabold text-[#34D399]">
+                <span className="ev-text-gradient text-xl font-extrabold">
                   {formatPrice(product.effectivePriceUsd)}
                 </span>
                 {hasDiscount && (
@@ -213,7 +227,7 @@ export function ProductCard({
                 type="button"
                 disabled={outOfStock}
                 onClick={handleAdd}
-                className="ios-press mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-bold text-[#050B08] transition hover:bg-[#34D399] disabled:cursor-not-allowed disabled:bg-[#101A15] disabled:text-[#A7B5AC]"
+                className="ios-press ev-btn-gradient mt-3 flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-extrabold transition disabled:cursor-not-allowed disabled:bg-[#101A15] disabled:bg-none disabled:text-[#A7B5AC] disabled:shadow-none"
               >
                 <ShoppingCart className="h-4 w-4" />
                 {outOfStock ? t.shop.outOfStock : t.buttons.addToCart}

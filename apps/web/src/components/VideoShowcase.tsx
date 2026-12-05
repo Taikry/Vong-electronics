@@ -136,20 +136,27 @@ export function VideoShowcaseCard({
             />
 
             {/* Top-left Reels Pill Badge */}
-            <div className="photo-overlay-light pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050B08]/80 px-3 py-1 text-[11px] font-bold text-[#34D399] backdrop-blur-md">
+            <div
+              className={`photo-overlay-light pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur-md ${
+                kind === 'ebike'
+                  ? 'border-cyan-400/35 bg-[#050B08]/80 text-cyan-300'
+                  : 'border-amber-400/35 bg-[#050B08]/80 text-amber-300'
+              }`}
+            >
               {kind === 'ebike' ? <Zap className="h-3.5 w-3.5" /> : <Wrench className="h-3.5 w-3.5" />}
               {badge}
             </div>
 
-            {/* Center Reels Glass Play Overlay */}
+            {/* Center Reels Glass Play Overlay with Pulsing Ring */}
             {!playing && (
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={`Play ${title}`}
-                className="photo-overlay-light ios-press absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34D399]/50 bg-[#050B08]/75 text-[#34D399] shadow-[0_0_30px_rgba(16,185,129,0.35)] backdrop-blur-xl transition hover:scale-105 hover:bg-[#10B981] hover:text-[#050B08]"
+                className="photo-overlay-light ios-press group/play absolute left-1/2 top-1/2 flex h-15 w-15 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/60 bg-gradient-to-br from-[#10B981]/90 to-[#06B6D4]/90 text-[#04100B] shadow-[0_0_32px_rgba(34,211,238,0.45)] backdrop-blur-xl transition hover:scale-110"
               >
-                <Play className="ml-0.5 h-6 w-6 fill-current" />
+                <span className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-cyan-400/35" />
+                <Play className="relative ml-0.5 h-6 w-6 fill-current" />
               </button>
             )}
 
