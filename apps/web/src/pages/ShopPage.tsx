@@ -1,0 +1,328 @@
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { SlidersHorizontal } from 'lucide-react';
+import type { BrandDTO, CategoryDTO, ProductDTO } from '@vong/shared';
+import { ProductCard } from '../components/ProductCard';
+import { EmptyState, ErrorState, ProductGridSkeleton } from '../components/States';
+import { VideoShowcaseCard } from '../components/VideoShowcase';
+import { useSettings } from '../contexts/SettingsContext';
+import { useI18n } from '../i18n';
+import { apiRequest, apiRequestWithMeta } from '../lib/api';
+import { SeoHead } from '../lib/seo';
+
+interface ShopPageProps {
+  defaultCategorySlug?: string;
+  pageTitleKm?: string;
+  pageTitleEn?: string;
+  canonicalPath?: string;
+}
+
+export function ShopPage({
+  defaultCategorySlug,
+  pageTitleKm,
+  pageTitleEn,
+  canonicalPath = '/shop'
+}: ShopPageProps) {
+  const { lang, pick, t } = useI18n();
+  const { settings } = useSettings();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [categories, setCategories] = useState<CategoryDTO[]>([]);
+  const [brands, setBrands] = useState<BrandDTO[]>([]);
+  const [products, setProducts] = useState<ProductDTO[]>([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const q = searchParams.get('q') ?? '';
+  const selectedCategory = searchParams.get('category') ?? defaultCategorySlug ?? '';
+  const selectedBrand = searchParams.get('brand') ?? '';
+  const minPrice = searchParams.get('minPrice') ?? '';
+  const maxPrice = searchParams.get('maxPrice') ?? '';
+  const sort = searchParams.get('sort') ?? 'newest';
+  const page = Number(searchParams.get('page') ?? '1') || 1;
+
+  useEffect(() => {
+    Promise.all([
+      apiRequest<CategoryDTO[]>('/categories').catch(() => []),
+      apiRequest<BrandDTO[]>('/brands').catch(() => [])
+    ]).then(([cats, brs]) => {
+      setCategories(cats);
+      setBrands(brs);
+    });
+  }, []);
+
+  const loadProducts = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const qs = new URLSearchParams();
+      if (q) qs.set('q', q);
+      if (selectedCategory) qs.set('category', selectedCategory);
+      if (selectedBrand) qs.set('brand', selectedBrand);
+      if (minPrice) qs.set('minPrice', minPrice);
+      if (maxPrice) qs.set('maxPrice', maxPrice);
+      if (sort) qs.set('sort', sort);
+      qs.set('page', String(page));
+      qs.set('pageSize', '12');
+
+      const res = await apiRequestWithMeta<ProductDTO[]>(`/products?${qs.toString()}`);
+      setProducts(res.data);
+      setTotal(res.meta?.total ?? res.data.length);
+      setTotalPages(res.meta?.totalPages ?? 1);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.common.errorGeneric);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadProducts();
+  }, [q, selectedCategory, selectedBrand, minPrice, maxPrice, sort, page]);
+
+  const updateParam = (key: string, val: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (val) next.set(key, val);
+    else next.delete(key);
+    next.set('page', '1');
+    setSearchParams(next);
+  };
+
+  const pageTitle = pick(pageTitleKm, pageTitleEn) || t.shop.allProducts;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10">
+      <SeoHead
+        title={pageTitle}
+        description={`${pageTitle} - VONG ELECTRONICS Cambodia`}
+        canonicalPath={canonicalPath}
+      />
+
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <h1 className="text-3xl font-extrabold text-white">{pageTitle}</h1>
+          <p className="mt-1 text-sm text-[#A7B5AC]">
+            {total} {lang === 'km' ? 'ផលិតផល' : 'item(s) found'}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <label htmlFor="shop-sort-select" className="text-xs font-semibold text-[#A7B5AC]">
+            {t.shop.sortLabel}
+          </label>
+          <select
+            id="shop-sort-select"
+            name="sort"
+            value={sort}
+            onChange={(e) => updateParam('sort', e.target.value)}
+            className="ios-input px-3.5 py-2 text-sm text-white"
+          >
+            <option value="newest">{t.shop.sortNewest}</option>
+            <option value="popular">{t.shop.sortPopular}</option>
+            <option value="price_asc">{t.shop.sortPriceAsc}</option>
+            <option value="price_desc">{t.shop.sortPriceDesc}</option>
+          </select>
+        </div>
+      </div>
+
+      {(selectedCategory === 'electric-bicycles' ||
+        defaultCategorySlug === 'electric-bicycles' ||
+        selectedCategory === 'batteries' ||
+        defaultCategorySlug === 'batteries') && (
+        <div className="mb-8 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
+          <VideoShowcaseCard
+            kind="ebike"
+            orientation="portrait"
+            src={settings.ebikeVideoUrl || '/videos/real-ebike-care.mp4'}
+            poster="/videos/real-ebike-care.jpg"
+            badge="0:56 • #កង់អាគុយ"
+            title={t.home.ebikeVideoTitle}
+            description={t.home.ebikeVideoDesc}
+            facebookPermalink="https://www.facebook.com/reel/41308700072050440/"
+          />
+          <VideoShowcaseCard
+            kind="ebike"
+            orientation="portrait"
+            src="/videos/real-lithium-cells.mp4"
+            poster="/videos/real-lithium-cells.jpg"
+            badge="1:10 • Lithium 21700"
+            title={
+              lang === 'km'
+                ? 'ថ្មលីចូម 3.7V EVE Grade A 21700 5000mAh'
+                : 'Lithium Cell 3.7V EVE Grade A 21700 5000mAh'
+            }
+            description={
+              lang === 'km'
+                ? 'ថ្មលីចូម 3.7v EVE Grade A 21700 50E 5000mah សម្រាប់អាគុយកង់អាគុយ។'
+                : 'Genuine 3.7V EVE Grade A 21700 50E 5000mAh cells available at VONG ELECTRONICS.'
+            }
+            facebookPermalink="https://www.facebook.com/reel/1464797795079823/"
+          />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Filters sidebar */}
+        <aside className="space-y-6 lg:col-span-3">
+          <div className="ios-card rounded-[24px] p-5">
+            <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#34D399]">
+              <SlidersHorizontal className="h-4 w-4" />
+              {t.shop.filterCategory}
+            </div>
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                onClick={() => updateParam('category', '')}
+                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${
+                  !selectedCategory
+                    ? 'bg-[#064E3B] font-bold text-[#34D399]'
+                    : 'text-[#A7B5AC] hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                {t.shop.allProducts}
+              </button>
+              {categories.map((cat) => (
+                <div key={cat.id}>
+                  <button
+                    type="button"
+                    onClick={() => updateParam('category', cat.slug)}
+                    className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${
+                      selectedCategory === cat.slug
+                        ? 'bg-[#064E3B] font-bold text-[#34D399]'
+                        : 'text-white/90 hover:bg-white/5'
+                    }`}
+                  >
+                    {pick(cat.nameKm, cat.nameEn)}
+                  </button>
+                  {cat.children && cat.children.length > 0 && (
+                    <div className="ml-3 mt-1 space-y-1 border-l border-white/10 pl-2">
+                      {cat.children.map((child) => (
+                        <button
+                          key={child.id}
+                          type="button"
+                          onClick={() => updateParam('category', child.slug)}
+                          className={`w-full rounded-md px-2.5 py-1.5 text-left text-xs transition ${
+                            selectedCategory === child.slug
+                              ? 'bg-[#10B981]/20 font-semibold text-[#34D399]'
+                              : 'text-[#A7B5AC] hover:text-white'
+                          }`}
+                        >
+                          {pick(child.nameKm, child.nameEn)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {brands.length > 0 && (
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <label
+                  htmlFor="shop-brand-select"
+                  className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#34D399]"
+                >
+                  {t.shop.filterBrand}
+                </label>
+                <select
+                  id="shop-brand-select"
+                  name="brand"
+                  value={selectedBrand}
+                  onChange={(e) => updateParam('brand', e.target.value)}
+                  className="ios-input w-full px-3 py-2 text-sm text-white"
+                >
+                  <option value="">{t.shop.allBrands}</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.slug}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label htmlFor="shop-min-price" className="mb-1 block text-xs text-[#A7B5AC]">
+                    {t.shop.minPrice}
+                  </label>
+                  <input
+                    id="shop-min-price"
+                    name="minPrice"
+                    type="number"
+                    min={0}
+                    value={minPrice}
+                    onChange={(e) => updateParam('minPrice', e.target.value)}
+                    className="ios-input w-full px-3 py-2 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="shop-max-price" className="mb-1 block text-xs text-[#A7B5AC]">
+                    {t.shop.maxPrice}
+                  </label>
+                  <input
+                    id="shop-max-price"
+                    name="maxPrice"
+                    type="number"
+                    min={0}
+                    value={maxPrice}
+                    onChange={(e) => updateParam('maxPrice', e.target.value)}
+                    className="ios-input w-full px-3 py-2 text-sm text-white"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Product grid */}
+        <div className="lg:col-span-9">
+          {loading ? (
+            <ProductGridSkeleton count={6} />
+          ) : error ? (
+            <ErrorState message={error} onRetry={loadProducts} />
+          ) : products.length === 0 ? (
+            <EmptyState title={t.shop.noProductsTitle} description={t.shop.noProductsDesc} />
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {products.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="mt-8 flex justify-center gap-2">
+                  {Array.from({ length: totalPages }).map((_, idx) => {
+                    const pNum = idx + 1;
+                    return (
+                      <button
+                        key={pNum}
+                        type="button"
+                        onClick={() => {
+                          const next = new URLSearchParams(searchParams);
+                          next.set('page', String(pNum));
+                          setSearchParams(next);
+                        }}
+                        className={`rounded-xl px-4 py-2 text-sm font-bold ${
+                          page === pNum
+                            ? 'bg-[#10B981] text-[#050B08]'
+                            : 'border border-white/10 bg-[#14221B] text-white'
+                        }`}
+                      >
+                        {pNum}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

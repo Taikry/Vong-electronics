@@ -1,0 +1,28 @@
+{
+  "name": "vong-electronics-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VONG ELECTRONICS - Electric Bicycle E-Commerce & Repair Service Management Platform (Cambodia)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:api & npm run dev:web",
+    "dev:api": "npm --workspace=@vong/api run dev",
+    "dev:web": "npm --workspace=@vong/web run dev",
+    "build": "npm --workspace=@vong/shared run build && npm --workspace=@vong/api run build && npm --workspace=@vong/web run build",
+    "typecheck": "npm --workspace=@vong/shared run typecheck && npm --workspace=@vong/api run typecheck && npm --workspace=@vong/web run typecheck",
+    "lint": "eslint packages apps",
+    "test": "npm --workspace=@vong/shared run test && npm --workspace=@vong/api run test && npm --workspace=@vong/web run test",
+    "db:generate": "npm --workspace=@vong/api run db:generate",
+    "db:migrate": "npm --workspace=@vong/api run db:migrate",
+    "db:seed": "npm --workspace=@vong/api run db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: vong-electronics
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm --workspace=@vong/shared run build && npm --workspace=@vong/api run db:generate && npm --workspace=@vong/api run build && npm --workspace=@vong/web run build
+    startCommand: npm run db:migrate && npm run db:seed && npm --workspace=@vong/api run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_WEB
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vong-electronics-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: STORAGE_DRIVER
+        value: local
+
+databases:
+  - name: vong-electronics-db
+    plan: starter
+    databaseName: vong_electronics
+    user: vong_user
