@@ -2,9 +2,9 @@ services:
   - type: web
     name: vong-electronics
     runtime: node
-    plan: starter
-    buildCommand: npm ci && npm --workspace=@vong/shared run build && npm --workspace=@vong/api run db:generate && npm --workspace=@vong/api run build && npm --workspace=@vong/web run build
-    startCommand: npm run db:migrate && npm run db:seed && npm --workspace=@vong/api run start
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -24,6 +24,6 @@ services:
 
 databases:
   - name: vong-electronics-db
-    plan: starter
+    plan: free
     databaseName: vong_electronics
     user: vong_user
