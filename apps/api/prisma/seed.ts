@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { PrismaClient, StaffRoleCode } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import {
@@ -113,6 +114,107 @@ async function main() {
         });
       }
     }
+  }
+
+  // 4.5 Seed Verified VONG ELECTRONICS Telegram Channel Products (@vongelectronic)
+  interface TelegramCatalogItem {
+    sku: string;
+    slug: string;
+    nameKm: string;
+    nameEn: string;
+    shortDescKm: string;
+    shortDescEn: string;
+    categorySlug: string;
+    brand: { slug: string; name: string } | null;
+    regularPriceUsd: number;
+    isFeatured: boolean;
+    isPopular: boolean;
+    stockQuantity: number;
+    imageUrls: string[];
+    specs: Array<{
+      specKeyKm: string;
+      specKeyEn: string;
+      specValueKm: string;
+      specValueEn: string;
+    }>;
+  }
+
+  const catalogUrl = new URL('./telegram-catalog.json', import.meta.url);
+  if (fs.existsSync(catalogUrl)) {
+    const catalog = JSON.parse(fs.readFileSync(catalogUrl, 'utf8')) as TelegramCatalogItem[];
+    let createdCount = 0;
+
+    for (const item of catalog) {
+      const existingProduct = await prisma.product.findUnique({ where: { sku: item.sku } });
+      if (existingProduct) continue;
+
+      const category = await prisma.category.findUnique({ where: { slug: item.categorySlug } });
+      if (!category) continue;
+
+      let brandId: string | null = null;
+      if (item.brand) {
+        const brand = await prisma.brand.upsert({
+          where: { slug: item.brand.slug },
+          update: { name: item.brand.name },
+          create: { slug: item.brand.slug, name: item.brand.name }
+        });
+        brandId = brand.id;
+      }
+
+      await prisma.product.create({
+        data: {
+          sku: item.sku,
+          slug: item.slug,
+          nameKm: item.nameKm,
+          nameEn: item.nameEn,
+          shortDescKm: item.shortDescKm,
+          shortDescEn: item.shortDescEn,
+          descriptionKm: item.shortDescKm,
+          descriptionEn: item.shortDescEn,
+          categoryId: category.id,
+          brandId,
+          regularPriceUsd: item.regularPriceUsd,
+          isFeatured: item.isFeatured,
+          isPopular: item.isPopular,
+          isActive: true,
+          images: {
+            create: item.imageUrls.map((url, idx) => ({
+              url,
+              altKm: item.nameKm,
+              altEn: item.nameEn,
+              isPrimary: idx === 0,
+              sortOrder: idx
+            }))
+          },
+          specifications: {
+            create: item.specs.map((s, idx) => ({
+              specKeyKm: s.specKeyKm,
+              specKeyEn: s.specKeyEn,
+              specValueKm: s.specValueKm,
+              specValueEn: s.specValueEn,
+              sortOrder: idx
+            }))
+          },
+          inventory: {
+            create: {
+              quantity: item.stockQuantity,
+              lowStockThreshold: 2,
+              movements: {
+                create: {
+                  movementType: 'INITIAL_STOCK',
+                  quantityDelta: item.stockQuantity,
+                  quantityAfter: item.stockQuantity,
+                  reason: 'Imported from official @vongelectronic Telegram channel'
+                }
+              }
+            }
+          }
+        }
+      });
+      createdCount += 1;
+    }
+
+    console.log(`Synced Telegram catalog: created ${createdCount} new products (total manifest: ${catalog.length}).`);
   }
 
   // 5. Optional Admin Bootstrap ONLY when explicit env credentials are provided

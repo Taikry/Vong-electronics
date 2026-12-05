@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Zap } from 'lucide-react';
+import { MessageCircle, ShoppingCart, Zap } from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -17,6 +17,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const primaryImage = product.images[0]?.url;
   const hasDiscount =
     product.salePriceUsd !== null && product.salePriceUsd < product.regularPriceUsd;
+  const isInquiryPrice = product.effectivePriceUsd <= 0;
   const dual = formatBoth(product.effectivePriceUsd);
   const outOfStock = product.stockQuantity <= 0;
 
@@ -82,29 +83,50 @@ export function ProductCard({ product }: { product: ProductDTO }) {
         </Link>
 
         <div className="mt-auto pt-3.5">
-          <div className="flex items-baseline gap-2">
-            <span className="text-xl font-extrabold text-[#34D399]">
-              {formatPrice(product.effectivePriceUsd)}
-            </span>
-            {hasDiscount && (
-              <span className="text-sm text-[#A7B5AC] line-through">
-                {formatPrice(product.regularPriceUsd)}
-              </span>
-            )}
-          </div>
-          <p className="mt-0.5 text-xs text-[#A7B5AC]">
-            {dual.usd} / {dual.khr}
-          </p>
+          {isInquiryPrice ? (
+            <>
+              <div className="flex items-baseline gap-2">
+                <span className="text-lg font-extrabold text-[#34D399]">
+                  {t.shop.contactForPrice}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-[#A7B5AC]">098578910 • Telegram</p>
 
-          <button
-            type="button"
-            disabled={outOfStock}
-            onClick={handleAdd}
-            className="ios-press mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-bold text-[#050B08] transition hover:bg-[#34D399] disabled:cursor-not-allowed disabled:bg-[#101A15] disabled:text-[#A7B5AC]"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            {outOfStock ? t.shop.outOfStock : t.buttons.addToCart}
-          </button>
+              <Link
+                to={`/products/${product.slug}`}
+                className="ios-press mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-[#10B981]/40 bg-[#064E3B]/70 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#10B981] hover:text-[#050B08]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {t.buttons.contactUs}
+              </Link>
+            </>
+          ) : (
+            <>
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-extrabold text-[#34D399]">
+                  {formatPrice(product.effectivePriceUsd)}
+                </span>
+                {hasDiscount && (
+                  <span className="text-sm text-[#A7B5AC] line-through">
+                    {formatPrice(product.regularPriceUsd)}
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 text-xs text-[#A7B5AC]">
+                {dual.usd} / {dual.khr}
+              </p>
+
+              <button
+                type="button"
+                disabled={outOfStock}
+                onClick={handleAdd}
+                className="ios-press mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-bold text-[#050B08] transition hover:bg-[#34D399] disabled:cursor-not-allowed disabled:bg-[#101A15] disabled:text-[#A7B5AC]"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                {outOfStock ? t.shop.outOfStock : t.buttons.addToCart}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </article>

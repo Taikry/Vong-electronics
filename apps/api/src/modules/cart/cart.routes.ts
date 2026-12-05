@@ -159,6 +159,17 @@ cartRouter.post('/items', validateBody(cartItemMutationSchema), async (req, res)
   if (!product) {
     throw new AppError(404, 'PRODUCT_NOT_FOUND', 'Product not found');
   }
+  const effectiveUnitPrice =
+    product.salePriceUsd !== null && Number(product.salePriceUsd) < Number(product.regularPriceUsd)
+      ? Number(product.salePriceUsd)
+      : Number(product.regularPriceUsd);
+  if (effectiveUnitPrice <= 0) {
+    throw new AppError(
+      400,
+      'PRICE_ON_INQUIRY',
+      'This item is priced upon inquiry. Please contact VONG ELECTRONICS directly.'
+    );
+  }
   const available = product.inventory?.quantity ?? 0;
 
   const cart = await getOrCreateCart(req, res);

@@ -50,7 +50,7 @@ export const kmDictionary = {
     featuredTitle: 'កង់អាគុយពិសេស',
     featuredSubtitle: 'ជ្រើសរើសកង់អាគុយគុណភាពខ្ពស់សម្រាប់ការធ្វើដំណើរប្រចាំថ្ងៃ',
     popularTitle: 'ផលិតផលពេញនិយម',
-    batteriesTitle: 'អាគុយ និងគ្រឿងបន្ថែម',
+    batteriesTitle: 'អាគុយ ឆ្នាំងសាក និងគ្រឿងបន្ថែម',
     repairsTitle: 'សេវាកម្មជួសជុលកង់អាគុយវិជ្ជាជីវៈ',
     repairsSubtitle: 'ជាងជំនាញពិនិត្យ និងជួសជុលគ្រប់បញ្ហា អាគុយ ម៉ូទ័រ ដុំភ្លើង និងប្រព័ន្ធខ្សែភ្លើង',
     whyChooseTitle: 'ហេតុអ្វីគួរជ្រើសរើស VONG ELECTRONICS',
@@ -109,7 +109,9 @@ export const kmDictionary = {
     noSpecs: 'មិនទាន់មានព័ត៌មានលក្ខណៈបច្ចេកទេសត្រូវបានបញ្ចូលសម្រាប់ផលិតផលនេះទេ។',
     warranty: 'ការធានា',
     relatedProducts: 'ផលិតផលពាក់ព័ន្ធ',
-    sku: 'លេខកូដទំនិញ (SKU)'
+    sku: 'លេខកូដទំនិញ (SKU)',
+    contactForPrice: 'សាកសួរតម្លៃ',
+    inquireToOrder: 'សូមទំនាក់ទំនង 098578910 ឬឆាត Telegram ដើម្បីសាកសួរតម្លៃ និងបញ្ជាទិញ។'
   },
   repairCategories: {
     BATTERY_INSPECTION: 'ពិនិត្យអាគុយ',

@@ -49,17 +49,20 @@ export function HomePage() {
     async function load() {
       setLoading(true);
       try {
-        const [fRes, pRes, bRes, rRes] = await Promise.allSettled([
+        const [fRes, pRes, bRes, cRes, rRes] = await Promise.allSettled([
           apiRequest<ProductDTO[]>('/products?featured=true&pageSize=4'),
           apiRequest<ProductDTO[]>('/products?popular=true&pageSize=4'),
           apiRequest<ProductDTO[]>('/products?category=batteries&pageSize=4'),
+          apiRequest<ProductDTO[]>('/products?category=chargers&pageSize=4'),
           apiRequest<VerifiedReviewItem[]>('/products/reviews/verified')
         ]);
 
         if (!active) return;
         if (fRes.status === 'fulfilled') setFeatured(fRes.value);
         if (pRes.status === 'fulfilled') setPopular(pRes.value);
-        if (bRes.status === 'fulfilled') setBatteriesAcc(bRes.value);
+        const batteries = bRes.status === 'fulfilled' ? bRes.value : [];
+        const chargers = cRes.status === 'fulfilled' ? cRes.value : [];
+        setBatteriesAcc(batteries.length > 0 ? batteries : chargers);
         if (rRes.status === 'fulfilled') setReviews(rRes.value);
       } finally {
         if (active) setLoading(false);
@@ -318,7 +321,14 @@ export function HomePage() {
           <div>
             <div className="mb-6 flex items-center justify-between gap-4">
               <h2 className="text-2xl font-extrabold text-white">{t.home.batteriesTitle}</h2>
-              <Link to="/batteries" className="text-sm font-bold text-[#34D399] hover:underline">
+              <Link
+                to={
+                  batteriesAcc[0]?.category.slug.includes('charger')
+                    ? '/shop?category=chargers'
+                    : '/batteries'
+                }
+                className="text-sm font-bold text-[#34D399] hover:underline"
+              >
                 {t.buttons.viewAll}
               </Link>
             </div>

@@ -97,9 +97,20 @@ ordersRouter.post('/', validateBody(extendedCheckoutSchema), async (req, res) =>
       throw new AppError(400, 'UNAVAILABLE_PRODUCT', 'One or more products are no longer available');
     }
 
-    // Validate & atomically deduct stock
+    // Validate price & atomically deduct stock
     const lowStockTriggered: Array<{ sku: string; nameEn: string; remaining: number }> = [];
     for (const p of products) {
+      const effectiveUnitPrice =
+        p.salePriceUsd !== null && Number(p.salePriceUsd) < Number(p.regularPriceUsd)
+          ? Number(p.salePriceUsd)
+          : Number(p.regularPriceUsd);
+      if (effectiveUnitPrice <= 0) {
+        throw new AppError(
+          400,
+          'PRICE_ON_INQUIRY',
+          `Product ${p.nameEn} is priced upon inquiry. Please contact VONG ELECTRONICS directly.`
+        );
+      }
       const qty = qtyByProduct.get(p.id)!;
       if (!p.inventory) {
         throw new AppError(400, 'INSUFFICIENT_STOCK', `Product ${p.nameEn} is out of stock`);

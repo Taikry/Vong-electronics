@@ -50,7 +50,7 @@ export const enDictionary: TranslationDictionary = {
     featuredTitle: 'Featured Electric Bicycles',
     featuredSubtitle: 'Explore high-reliability electric bicycles for daily urban mobility in Cambodia',
     popularTitle: 'Popular Products',
-    batteriesTitle: 'Batteries & Accessories',
+    batteriesTitle: 'Batteries, Chargers & Accessories',
     repairsTitle: 'Professional Electric Bicycle Repair',
     repairsSubtitle: 'Dedicated diagnostics and repair for batteries, motors, controllers, displays, and wiring',
     whyChooseTitle: 'Why Choose VONG ELECTRONICS',
@@ -109,7 +109,9 @@ export const enDictionary: TranslationDictionary = {
     noSpecs: 'No technical specifications have been configured for this item yet.',
     warranty: 'Warranty Information',
     relatedProducts: 'Related Products',
-    sku: 'SKU'
+    sku: 'SKU',
+    contactForPrice: 'Contact for Price',
+    inquireToOrder: 'Please call 098578910 or message us on Telegram for pricing and availability.'
   },
   repairCategories: {
     BATTERY_INSPECTION: 'Battery Inspection',

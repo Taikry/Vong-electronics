@@ -1,0 +1,1773 @@
+[
+  {
+    "sku": "VE-TG-A2",
+    "slug": "ebike-model-a2",
+    "nameKm": "កង់អគ្គិសនី Model A2",
+    "nameEn": "Electric Bicycle Model A2",
+    "shortDescKm": "កង់អគ្គិសនី Model A2 — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model A2 — 500W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-a2/01.jpg",
+      "/images/telegram/ebike-model-a2/02.jpg",
+      "/images/telegram/ebike-model-a2/03.jpg",
+      "/images/telegram/ebike-model-a2/04.jpg",
+      "/images/telegram/ebike-model-a2/05.jpg",
+      "/images/telegram/ebike-model-a2/06.jpg",
+      "/images/telegram/ebike-model-a2/07.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "A2",
+        "specValueEn": "A2"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-B2404",
+    "slug": "ebike-model-b2404",
+    "nameKm": "កង់អគ្គិសនី Model B2404",
+    "nameEn": "Electric Bicycle Model B2404",
+    "shortDescKm": "កង់អគ្គិសនី Model B2404 — កម្លាំងម៉ូទ័រ 400W, អាគុយ 48V 12Ah។",
+    "shortDescEn": "Electric Bicycle Model B2404 — 400W motor, 48V 12Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-b2404/01.jpg",
+      "/images/telegram/ebike-model-b2404/02.jpg",
+      "/images/telegram/ebike-model-b2404/03.jpg",
+      "/images/telegram/ebike-model-b2404/04.jpg",
+      "/images/telegram/ebike-model-b2404/05.jpg",
+      "/images/telegram/ebike-model-b2404/06.jpg",
+      "/images/telegram/ebike-model-b2404/07.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "B2404",
+        "specValueEn": "B2404"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "400W",
+        "specValueEn": "400W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 12Ah",
+        "specValueEn": "48V 12Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-C8",
+    "slug": "ebike-model-c8",
+    "nameKm": "កង់អគ្គិសនី Model C8",
+    "nameEn": "Electric Bicycle Model C8",
+    "shortDescKm": "កង់អគ្គិសនី Model C8 — កម្លាំងម៉ូទ័រ 600W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model C8 — 600W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-c8/01.jpg",
+      "/images/telegram/ebike-model-c8/02.jpg",
+      "/images/telegram/ebike-model-c8/03.jpg",
+      "/images/telegram/ebike-model-c8/04.jpg",
+      "/images/telegram/ebike-model-c8/05.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "C8",
+        "specValueEn": "C8"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "600W",
+        "specValueEn": "600W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-ELIGHTNING",
+    "slug": "ebike-e-lightning",
+    "nameKm": "កង់អគ្គិសនី E-Lightning",
+    "nameEn": "Electric Bicycle E-Lightning",
+    "shortDescKm": "កង់អគ្គិសនី E-Lightning — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 12Ah។",
+    "shortDescEn": "Electric Bicycle E-Lightning — 500W motor, 48V 12Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "e-lightning",
+      "name": "E-LIGHTNING"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-e-lightning/01.jpg",
+      "/images/telegram/ebike-e-lightning/02.jpg",
+      "/images/telegram/ebike-e-lightning/03.jpg",
+      "/images/telegram/ebike-e-lightning/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "E-Lightning",
+        "specValueEn": "E-Lightning"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 12Ah",
+        "specValueEn": "48V 12Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-GE",
+    "slug": "ebike-model-ge",
+    "nameKm": "កង់អគ្គិសនី Model Ge",
+    "nameEn": "Electric Bicycle Model Ge",
+    "shortDescKm": "កង់អគ្គិសនី Model Ge — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model Ge — 500W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-ge/01.jpg",
+      "/images/telegram/ebike-model-ge/02.jpg",
+      "/images/telegram/ebike-model-ge/03.jpg",
+      "/images/telegram/ebike-model-ge/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Ge",
+        "specValueEn": "Ge"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-GS",
+    "slug": "ebike-model-gs",
+    "nameKm": "កង់អគ្គិសនី Model GS",
+    "nameEn": "Electric Bicycle Model GS",
+    "shortDescKm": "កង់អគ្គិសនី Model GS — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model GS — 500W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-gs/01.jpg",
+      "/images/telegram/ebike-model-gs/02.jpg",
+      "/images/telegram/ebike-model-gs/03.jpg",
+      "/images/telegram/ebike-model-gs/04.jpg",
+      "/images/telegram/ebike-model-gs/05.jpg",
+      "/images/telegram/ebike-model-gs/06.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "GS",
+        "specValueEn": "GS"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-J168",
+    "slug": "ebike-model-j168",
+    "nameKm": "កង់អគ្គិសនី Model J168",
+    "nameEn": "Electric Bicycle Model J168",
+    "shortDescKm": "កង់អគ្គិសនី Model J168 — កម្លាំងម៉ូទ័រ 800W, អាគុយ 48V 25Ah។",
+    "shortDescEn": "Electric Bicycle Model J168 — 800W motor, 48V 25Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-j168/01.jpg",
+      "/images/telegram/ebike-model-j168/02.jpg",
+      "/images/telegram/ebike-model-j168/03.jpg",
+      "/images/telegram/ebike-model-j168/04.jpg",
+      "/images/telegram/ebike-model-j168/05.jpg",
+      "/images/telegram/ebike-model-j168/06.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "J168",
+        "specValueEn": "J168"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "800W",
+        "specValueEn": "800W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 25Ah",
+        "specValueEn": "48V 25Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-LX",
+    "slug": "ebike-model-lx",
+    "nameKm": "កង់អគ្គិសនី Model LX",
+    "nameEn": "Electric Bicycle Model LX",
+    "shortDescKm": "កង់អគ្គិសនី Model LX — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 12Ah។",
+    "shortDescEn": "Electric Bicycle Model LX — 500W motor, 48V 12Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-lx/01.jpg",
+      "/images/telegram/ebike-model-lx/02.jpg",
+      "/images/telegram/ebike-model-lx/03.jpg",
+      "/images/telegram/ebike-model-lx/04.jpg",
+      "/images/telegram/ebike-model-lx/05.jpg",
+      "/images/telegram/ebike-model-lx/06.jpg",
+      "/images/telegram/ebike-model-lx/07.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "LX",
+        "specValueEn": "LX"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 12Ah",
+        "specValueEn": "48V 12Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-M8",
+    "slug": "ebike-model-m8",
+    "nameKm": "កង់អគ្គិសនី Model M8",
+    "nameEn": "Electric Bicycle Model M8",
+    "shortDescKm": "កង់អគ្គិសនី Model M8 — កម្លាំងម៉ូទ័រ 600W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model M8 — 600W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-m8/01.jpg",
+      "/images/telegram/ebike-model-m8/02.jpg",
+      "/images/telegram/ebike-model-m8/03.jpg",
+      "/images/telegram/ebike-model-m8/04.jpg",
+      "/images/telegram/ebike-model-m8/05.jpg",
+      "/images/telegram/ebike-model-m8/06.jpg",
+      "/images/telegram/ebike-model-m8/07.jpg",
+      "/images/telegram/ebike-model-m8/08.jpg",
+      "/images/telegram/ebike-model-m8/09.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "M8",
+        "specValueEn": "M8"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "600W",
+        "specValueEn": "600W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-M9",
+    "slug": "ebike-model-m9",
+    "nameKm": "កង់អគ្គិសនី Model M9",
+    "nameEn": "Electric Bicycle Model M9",
+    "shortDescKm": "កង់អគ្គិសនី Model M9 — កម្លាំងម៉ូទ័រ 600W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model M9 — 600W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-m9/01.jpg",
+      "/images/telegram/ebike-model-m9/02.jpg",
+      "/images/telegram/ebike-model-m9/03.jpg",
+      "/images/telegram/ebike-model-m9/04.jpg",
+      "/images/telegram/ebike-model-m9/05.jpg",
+      "/images/telegram/ebike-model-m9/06.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "M9",
+        "specValueEn": "M9"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "600W",
+        "specValueEn": "600W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-M29",
+    "slug": "ebike-model-m29",
+    "nameKm": "កង់អគ្គិសនី Model M29",
+    "nameEn": "Electric Bicycle Model M29",
+    "shortDescKm": "កង់អគ្គិសនី Model M29 — កម្លាំងម៉ូទ័រ 800W, អាគុយ 48V 20Ah។",
+    "shortDescEn": "Electric Bicycle Model M29 — 800W motor, 48V 20Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-m29/01.jpg",
+      "/images/telegram/ebike-model-m29/02.jpg",
+      "/images/telegram/ebike-model-m29/03.jpg",
+      "/images/telegram/ebike-model-m29/04.jpg",
+      "/images/telegram/ebike-model-m29/05.jpg",
+      "/images/telegram/ebike-model-m29/06.jpg",
+      "/images/telegram/ebike-model-m29/07.jpg",
+      "/images/telegram/ebike-model-m29/08.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "M29",
+        "specValueEn": "M29"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "800W",
+        "specValueEn": "800W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 20Ah",
+        "specValueEn": "48V 20Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-N8",
+    "slug": "ebike-model-n8",
+    "nameKm": "កង់អគ្គិសនី Model N8",
+    "nameEn": "Electric Bicycle Model N8",
+    "shortDescKm": "កង់អគ្គិសនី Model N8 — កម្លាំងម៉ូទ័រ 600W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model N8 — 600W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "fjvv",
+      "name": "FJVV"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-n8/01.jpg",
+      "/images/telegram/ebike-model-n8/02.jpg",
+      "/images/telegram/ebike-model-n8/03.jpg",
+      "/images/telegram/ebike-model-n8/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "N8",
+        "specValueEn": "N8"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "600W",
+        "specValueEn": "600W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-N9GT",
+    "slug": "emoto-model-n9gt",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model N9GT",
+    "nameEn": "Electric Scooter Model N9GT",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី Model N9GT — កម្លាំងម៉ូទ័រ 1200W, អាគុយ 72V 20Ah។",
+    "shortDescEn": "Electric Scooter Model N9GT — 1200W motor, 72V 20Ah battery.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-model-n9gt/01.jpg",
+      "/images/telegram/emoto-model-n9gt/02.jpg",
+      "/images/telegram/emoto-model-n9gt/03.jpg",
+      "/images/telegram/emoto-model-n9gt/04.jpg",
+      "/images/telegram/emoto-model-n9gt/05.jpg",
+      "/images/telegram/emoto-model-n9gt/06.jpg",
+      "/images/telegram/emoto-model-n9gt/07.jpg",
+      "/images/telegram/emoto-model-n9gt/08.jpg",
+      "/images/telegram/emoto-model-n9gt/09.jpg",
+      "/images/telegram/emoto-model-n9gt/10.jpg",
+      "/images/telegram/emoto-model-n9gt/11.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "N9GT",
+        "specValueEn": "N9GT"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1200W",
+        "specValueEn": "1200W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "72V 20Ah",
+        "specValueEn": "72V 20Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-Q8",
+    "slug": "ebike-model-q8",
+    "nameKm": "កង់អគ្គិសនី Model Q8",
+    "nameEn": "Electric Bicycle Model Q8",
+    "shortDescKm": "កង់អគ្គិសនី Model Q8 — កម្លាំងម៉ូទ័រ 500W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model Q8 — 500W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-q8/01.jpg",
+      "/images/telegram/ebike-model-q8/02.jpg",
+      "/images/telegram/ebike-model-q8/03.jpg",
+      "/images/telegram/ebike-model-q8/04.jpg",
+      "/images/telegram/ebike-model-q8/05.jpg",
+      "/images/telegram/ebike-model-q8/06.jpg",
+      "/images/telegram/ebike-model-q8/07.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Q8",
+        "specValueEn": "Q8"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-BYY",
+    "slug": "ebike-model-byy",
+    "nameKm": "កង់អគ្គិសនី Model Byy",
+    "nameEn": "Electric Bicycle Model Byy",
+    "shortDescKm": "កង់អគ្គិសនី Model Byy — កម្លាំងម៉ូទ័រ 600W, អាគុយ 48V 15Ah។",
+    "shortDescEn": "Electric Bicycle Model Byy — 600W motor, 48V 15Ah battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-byy/01.jpg",
+      "/images/telegram/ebike-model-byy/02.jpg",
+      "/images/telegram/ebike-model-byy/03.jpg",
+      "/images/telegram/ebike-model-byy/04.jpg",
+      "/images/telegram/ebike-model-byy/05.jpg",
+      "/images/telegram/ebike-model-byy/06.jpg",
+      "/images/telegram/ebike-model-byy/07.jpg",
+      "/images/telegram/ebike-model-byy/08.jpg",
+      "/images/telegram/ebike-model-byy/09.jpg",
+      "/images/telegram/ebike-model-byy/10.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Byy",
+        "specValueEn": "Byy"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "600W",
+        "specValueEn": "600W"
+      },
+      {
+        "specKeyKm": "ទំហំអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 15Ah",
+        "specValueEn": "48V 15Ah"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-MAGA5",
+    "slug": "emoto-maga-5",
+    "nameKm": "ម៉ូតូអគ្គិសនី MAGA-5",
+    "nameEn": "Electric Scooter MAGA-5",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី MAGA-5 — 500W, 48V 20Ah, ល្បឿន 42km/h, ចម្ងាយ 40km, ប្រព័ន្ធ NFC។",
+    "shortDescEn": "Electric Scooter MAGA-5 — 500W, 48V 20Ah Lead-acid, 42 km/h, 40 km range, NFC.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-maga-5/01.jpg",
+      "/images/telegram/emoto-maga-5/02.jpg",
+      "/images/telegram/emoto-maga-5/03.jpg",
+      "/images/telegram/emoto-maga-5/04.jpg",
+      "/images/telegram/emoto-maga-5/05.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "MAGA-5",
+        "specValueEn": "MAGA-5"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W (10\" Hub Motor)",
+        "specValueEn": "500W (10\" Hub Motor)"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 20Ah Lead-acid",
+        "specValueEn": "48V 20Ah Lead-acid"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Max Speed",
+        "specValueKm": "≤ 42 km/h",
+        "specValueEn": "≤ 42 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "≥ 40 km",
+        "specValueEn": "≥ 40 km"
+      },
+      {
+        "specKeyKm": "សំបកកង់",
+        "specKeyEn": "Tire (F/R)",
+        "specValueKm": "3.00-10 Tubeless",
+        "specValueEn": "3.00-10 Tubeless"
+      },
+      {
+        "specKeyKm": "ហ្វ្រាំង",
+        "specKeyEn": "Brake (F/R)",
+        "specValueKm": "Disk / Drum",
+        "specValueEn": "Disk / Drum"
+      },
+      {
+        "specKeyKm": "ទំហំ",
+        "specKeyEn": "Dimensions",
+        "specValueKm": "1700 × 650 × 1050 mm",
+        "specValueEn": "1700 × 650 × 1050 mm"
+      },
+      {
+        "specKeyKm": "ប្រព័ន្ធសោ",
+        "specKeyEn": "Start System",
+        "specValueKm": "NFC",
+        "specValueEn": "NFC"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-TSL",
+    "slug": "emoto-dahua-tsl",
+    "nameKm": "ម៉ូតូអគ្គិសនី DAHUA TSL",
+    "nameEn": "DAHUA Electric Scooter TSL",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី DAHUA TSL — 1000W, 60V 20Ah, ល្បឿន 45km/h, ចម្ងាយ 50km, ប្រព័ន្ធ NFC។",
+    "shortDescEn": "DAHUA Electric Scooter TSL — 1000W, 60V 20Ah Lead-acid, 45 km/h, 50 km range, NFC.",
+    "categorySlug": "electric-scooters",
+    "brand": {
+      "slug": "dahua",
+      "name": "DAHUA"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-dahua-tsl/01.jpg",
+      "/images/telegram/emoto-dahua-tsl/02.jpg",
+      "/images/telegram/emoto-dahua-tsl/03.jpg",
+      "/images/telegram/emoto-dahua-tsl/04.jpg",
+      "/images/telegram/emoto-dahua-tsl/05.jpg",
+      "/images/telegram/emoto-dahua-tsl/06.jpg",
+      "/images/telegram/emoto-dahua-tsl/07.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "TSL",
+        "specValueEn": "TSL"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1000W (10\" Hub Motor)",
+        "specValueEn": "1000W (10\" Hub Motor)"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "60V 20Ah Lead-acid",
+        "specValueEn": "60V 20Ah Lead-acid"
+      },
+      {
+        "specKeyKm": "ឧបករណ៍បញ្ជា",
+        "specKeyEn": "Controller",
+        "specValueKm": "60V 30A",
+        "specValueEn": "60V 30A"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Max Speed",
+        "specValueKm": "45 km/h",
+        "specValueEn": "45 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "≥ 50 km",
+        "specValueEn": "≥ 50 km"
+      },
+      {
+        "specKeyKm": "សំបកកង់",
+        "specKeyEn": "Tire (F/R)",
+        "specValueKm": "3.00-10 Tubeless",
+        "specValueEn": "3.00-10 Tubeless"
+      },
+      {
+        "specKeyKm": "ហ្វ្រាំង",
+        "specKeyEn": "Brake (F/R)",
+        "specValueKm": "Disk / Drum",
+        "specValueEn": "Disk / Drum"
+      },
+      {
+        "specKeyKm": "ទំហំ",
+        "specKeyEn": "Dimensions",
+        "specValueKm": "1750 × 750 × 1100 mm",
+        "specValueEn": "1750 × 750 × 1100 mm"
+      },
+      {
+        "specKeyKm": "ប្រព័ន្ធសោ",
+        "specKeyEn": "Start System",
+        "specValueKm": "NFC",
+        "specValueEn": "NFC"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-SURRON",
+    "slug": "surron-electric-dirt-bike",
+    "nameKm": "ម៉ូតូអគ្គិសនី Off-Road Surron",
+    "nameEn": "Surron Electric Off-Road Dirt Bike",
+    "shortDescKm": "ម៉ូតូអគ្គិសនីប្រភេទ Off-Road ម៉ាក Surron បំពាក់កុងទ័រឌីជីថល និងសំបកកង់ផ្លូវលំបាក។",
+    "shortDescEn": "Surron electric off-road dirt bike with digital LCD instrument cluster and knobby tires.",
+    "categorySlug": "other-electric-bicycles",
+    "brand": {
+      "slug": "surron",
+      "name": "Surron"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/surron-electric-dirt-bike/01.jpg",
+      "/images/telegram/surron-electric-dirt-bike/02.jpg",
+      "/images/telegram/surron-electric-dirt-bike/03.jpg",
+      "/images/telegram/surron-electric-dirt-bike/04.jpg",
+      "/images/telegram/surron-electric-dirt-bike/05.jpg",
+      "/images/telegram/surron-electric-dirt-bike/06.jpg",
+      "/images/telegram/surron-electric-dirt-bike/07.jpg",
+      "/images/telegram/surron-electric-dirt-bike/08.jpg",
+      "/images/telegram/surron-electric-dirt-bike/09.jpg",
+      "/images/telegram/surron-electric-dirt-bike/10.jpg",
+      "/images/telegram/surron-electric-dirt-bike/11.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "Surron",
+        "specValueEn": "Surron"
+      },
+      {
+        "specKeyKm": "ប្រភេទ",
+        "specKeyEn": "Category",
+        "specValueKm": "Off-Road Electric Dirt Bike",
+        "specValueEn": "Off-Road Electric Dirt Bike"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-SIBER2026",
+    "slug": "siber-truck-2026-golf-cart",
+    "nameKm": "ឡានកូនហ្គោលខ្នាតធំ Model SIBER TRUCK 2026",
+    "nameEn": "Electric Utility Cart SIBER TRUCK 2026",
+    "shortDescKm": "ឡានកូនហ្គោលខ្នាតធំ SIBER TRUCK 2026 — 4000W, 72V 100Ah, ចម្ងាយ 80-90km, កាមេរ៉ាថយក្រោយ និងហ្វ្រាំងអូតូ។",
+    "shortDescEn": "SIBER TRUCK 2026 — 4000W motor, 72V 100Ah battery, 80-90 km range, reverse camera, auto hill-descent brake.",
+    "categorySlug": "other-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/siber-truck-2026-golf-cart/01.jpg",
+      "/images/telegram/siber-truck-2026-golf-cart/02.jpg",
+      "/images/telegram/siber-truck-2026-golf-cart/03.jpg",
+      "/images/telegram/siber-truck-2026-golf-cart/04.jpg",
+      "/images/telegram/siber-truck-2026-golf-cart/05.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "SIBER TRUCK 2026",
+        "specValueEn": "SIBER TRUCK 2026"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "4000W",
+        "specValueEn": "4000W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "72V 100Ah",
+        "specValueEn": "72V 100Ah"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "80 - 90 km",
+        "specValueEn": "80 - 90 km"
+      },
+      {
+        "specKeyKm": "ប្រព័ន្ធហ្វ្រាំង",
+        "specKeyEn": "Braking",
+        "specValueKm": "ហ្វ្រាំងអូតូការពារពេលចុះចំណោទ",
+        "specValueEn": "Auto hill-descent brake"
+      },
+      {
+        "specKeyKm": "កាមេរ៉ា",
+        "specKeyEn": "Camera",
+        "specValueKm": "កាមេរ៉ាសម្រាប់មើលពេលថយក្រោយ",
+        "specValueEn": "Reverse camera"
+      },
+      {
+        "specKeyKm": "សំបកកង់",
+        "specKeyEn": "Tires",
+        "specValueKm": "Cross ខ្នាតធំ",
+        "specValueEn": "Heavy-duty Cross tires"
+      },
+      {
+        "specKeyKm": "ទំហំ (ក×ទ×ប)",
+        "specKeyEn": "Dimensions (H×W×L)",
+        "specValueKm": "2.10m × 1.20m × 4.20m",
+        "specValueEn": "2.10m × 1.20m × 4.20m"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-LEO4-EX008",
+    "slug": "emoto-leo-4-ex008",
+    "nameKm": "ម៉ូតូអគ្គិសនី LEO-4 EX008",
+    "nameEn": "BENLG LEO-4 EX008 Electric Scooter",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី LEO-4 EX008 — កម្លាំង 3000W, អាគុយ 72V 35Ah, ល្បឿន 80km/h, ចម្ងាយ 80km។",
+    "shortDescEn": "LEO-4 EX008 — 3000W motor, 72V 35Ah battery, 80 km/h top speed, 80 km range.",
+    "categorySlug": "electric-scooters",
+    "brand": {
+      "slug": "benlg",
+      "name": "BENLG"
+    },
+    "regularPriceUsd": 1599,
+    "isFeatured": true,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-leo-4-ex008/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "LEO-4 EX008",
+        "specValueEn": "LEO-4 EX008"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "3000W",
+        "specValueEn": "3000W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "72V 35Ah",
+        "specValueEn": "72V 35Ah"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Top Speed",
+        "specValueKm": "80 km/h",
+        "specValueEn": "80 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "80 km",
+        "specValueEn": "80 km"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-LEO3",
+    "slug": "emoto-leo-3",
+    "nameKm": "ម៉ូតូអគ្គិសនី LEO-3",
+    "nameEn": "BENLG LEO-3 Electric Scooter",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី LEO-3 — កម្លាំង 2000W, អាគុយ 72V 35Ah, ល្បឿន 80km/h, ចម្ងាយ 100km។",
+    "shortDescEn": "LEO-3 — 2000W motor, 72V 35Ah battery, 80 km/h top speed, 100 km range.",
+    "categorySlug": "electric-scooters",
+    "brand": {
+      "slug": "benlg",
+      "name": "BENLG"
+    },
+    "regularPriceUsd": 1399,
+    "isFeatured": true,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-leo-3/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "LEO-3",
+        "specValueEn": "LEO-3"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "2000W",
+        "specValueEn": "2000W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "72V 35Ah",
+        "specValueEn": "72V 35Ah"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Top Speed",
+        "specValueKm": "80 km/h",
+        "specValueEn": "80 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "100 km",
+        "specValueEn": "100 km"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-Q15",
+    "slug": "ebike-model-q15",
+    "nameKm": "ម៉ូតូកង់អគ្គិសនី Model Q15",
+    "nameEn": "Electric Scooter Model Q15",
+    "shortDescKm": "ម៉ូដែល Q15 រូបរាងធំ — កម្លាំងម៉ូទ័រ 800W, អាគុយ 48V 25A។",
+    "shortDescEn": "Model Q15 Large Body — 800W motor, 48V 25A battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "benlg",
+      "name": "BENLG"
+    },
+    "regularPriceUsd": 580,
+    "isFeatured": true,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-q15/01.jpg",
+      "/images/telegram/ebike-model-q15/02.jpg",
+      "/images/telegram/ebike-model-q15/03.jpg",
+      "/images/telegram/ebike-model-q15/04.jpg",
+      "/images/telegram/ebike-model-q15/05.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Q15",
+        "specValueEn": "Q15"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "800W",
+        "specValueEn": "800W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 25A",
+        "specValueEn": "48V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-Q13",
+    "slug": "ebike-model-q13",
+    "nameKm": "ម៉ូតូកង់អគ្គិសនី Model Q13",
+    "nameEn": "Electric Scooter Model Q13",
+    "shortDescKm": "ម៉ូដែល Q13 រូបរាងធំ — កម្លាំងម៉ូទ័រ 800W, អាគុយ 48V 25A។",
+    "shortDescEn": "Model Q13 Large Body — 800W motor, 48V 25A battery.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": null,
+    "regularPriceUsd": 560,
+    "isFeatured": true,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-model-q13/01.jpg",
+      "/images/telegram/ebike-model-q13/02.jpg",
+      "/images/telegram/ebike-model-q13/03.jpg",
+      "/images/telegram/ebike-model-q13/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Q13",
+        "specValueEn": "Q13"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "800W",
+        "specValueEn": "800W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 25A",
+        "specValueEn": "48V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-M63",
+    "slug": "emoto-model-m63",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model M63",
+    "nameEn": "Electric Scooter Model M63",
+    "shortDescKm": "ម៉ូដែល M63 រូបរាងធំ — កម្លាំងម៉ូទ័រ 1200W, អាគុយ 60V 25A។",
+    "shortDescEn": "Model M63 Large Body — 1200W motor, 60V 25A battery.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 700,
+    "isFeatured": false,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-model-m63/01.jpg",
+      "/images/telegram/emoto-model-m63/02.jpg",
+      "/images/telegram/emoto-model-m63/03.jpg",
+      "/images/telegram/emoto-model-m63/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "M63",
+        "specValueEn": "M63"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1200W",
+        "specValueEn": "1200W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "60V 25A",
+        "specValueEn": "60V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-AE4",
+    "slug": "emoto-model-ae4",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model AE4",
+    "nameEn": "Electric Scooter Model AE4",
+    "shortDescKm": "ម៉ូដែល AE4 រូបរាងធំ — កម្លាំងម៉ូទ័រ 1500W, អាគុយ 72V 25A។",
+    "shortDescEn": "Model AE4 Large Body — 1500W motor, 72V 25A battery.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 920,
+    "isFeatured": false,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-model-ae4/01.jpg",
+      "/images/telegram/emoto-model-ae4/02.jpg",
+      "/images/telegram/emoto-model-ae4/03.jpg",
+      "/images/telegram/emoto-model-ae4/04.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "AE4",
+        "specValueEn": "AE4"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1500W",
+        "specValueEn": "1500W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "72V 25A",
+        "specValueEn": "72V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-DBS-SHARK",
+    "slug": "emoto-dbs-shark",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model DBS-SHARK",
+    "nameEn": "Electric Scooter DBS-SHARK",
+    "shortDescKm": "ម៉ូដែល DBS-SHARK រូបរាងធំ — កម្លាំងម៉ូទ័រ 1200W, អាគុយ 60V 25A។",
+    "shortDescEn": "Model DBS-SHARK Large Body — 1200W motor, 60V 25A battery.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 750,
+    "isFeatured": false,
+    "isPopular": true,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-dbs-shark/01.jpg",
+      "/images/telegram/emoto-dbs-shark/02.jpg",
+      "/images/telegram/emoto-dbs-shark/03.jpg",
+      "/images/telegram/emoto-dbs-shark/04.jpg",
+      "/images/telegram/emoto-dbs-shark/05.jpg",
+      "/images/telegram/emoto-dbs-shark/06.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "DBS-SHARK",
+        "specValueEn": "DBS-SHARK"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1200W",
+        "specValueEn": "1200W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "60V 25A",
+        "specValueEn": "60V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-S69",
+    "slug": "emoto-model-s69",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model S69",
+    "nameEn": "Electric Scooter Model S69",
+    "shortDescKm": "ម៉ូដែល S69 រូបរាងធំ — កម្លាំងម៉ូទ័រ 1200W, អាគុយ 60V 25A។",
+    "shortDescEn": "Model S69 Large Body — 1200W motor, 60V 25A battery.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 700,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-model-s69/01.jpg",
+      "/images/telegram/emoto-model-s69/02.jpg",
+      "/images/telegram/emoto-model-s69/03.jpg",
+      "/images/telegram/emoto-model-s69/04.jpg",
+      "/images/telegram/emoto-model-s69/05.jpg",
+      "/images/telegram/emoto-model-s69/06.jpg",
+      "/images/telegram/emoto-model-s69/07.jpg",
+      "/images/telegram/emoto-model-s69/08.jpg",
+      "/images/telegram/emoto-model-s69/09.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "S69",
+        "specValueEn": "S69"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1200W",
+        "specValueEn": "1200W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "60V 25A",
+        "specValueEn": "60V 25A"
+      },
+      {
+        "specKeyKm": "រូបរាង",
+        "specKeyEn": "Body Size",
+        "specValueKm": "រូបរាងធំ",
+        "specValueEn": "Large Body"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-MARS5",
+    "slug": "ebike-benlg-mars-5",
+    "nameKm": "កង់អគ្គិសនី BENLG Mars-5",
+    "nameEn": "BENLG Mars-5 Electric Bicycle",
+    "shortDescKm": "កង់អគ្គិសនី Mars-5 — កម្លាំង 500W, អាគុយ 48V 20Ah, ល្បឿន 45km/h, ចម្ងាយ 45km។",
+    "shortDescEn": "BENLG Mars-5 — 500W motor, 48V 20Ah battery, 45 km/h top speed, 45 km range.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "benlg",
+      "name": "BENLG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-benlg-mars-5/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Mars-5",
+        "specValueEn": "Mars-5"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 20Ah",
+        "specValueEn": "48V 20Ah"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Top Speed",
+        "specValueKm": "45 km/h",
+        "specValueEn": "45 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "45 km",
+        "specValueEn": "45 km"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-MARS3A",
+    "slug": "ebike-benlg-mars-3a-a3",
+    "nameKm": "កង់អគ្គិសនី BENLG Mars 3A A3",
+    "nameEn": "BENLG Mars 3A A3 Electric Bicycle",
+    "shortDescKm": "កង់អគ្គិសនី Mars 3A A3 — កម្លាំង 500W, អាគុយ 48V 20Ah, ល្បឿន 42km/h, ចម្ងាយ 45km។",
+    "shortDescEn": "BENLG Mars 3A A3 — 500W motor, 48V 20Ah battery, 42 km/h top speed, 45 km range.",
+    "categorySlug": "standard-electric-bicycles",
+    "brand": {
+      "slug": "benlg",
+      "name": "BENLG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/ebike-benlg-mars-3a-a3/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "Mars 3A A3",
+        "specValueEn": "Mars 3A A3"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "500W",
+        "specValueEn": "500W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "48V 20Ah",
+        "specValueEn": "48V 20Ah"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Top Speed",
+        "specValueKm": "42 km/h",
+        "specValueEn": "42 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "45 km",
+        "specValueEn": "45 km"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-SC01",
+    "slug": "emoto-model-sc01-lithium",
+    "nameKm": "ម៉ូតូអគ្គិសនី Model SC01 (ថ្មលីចូម)",
+    "nameEn": "Electric Scooter Model SC01 (Lithium)",
+    "shortDescKm": "ម៉ូតូអគ្គិសនី SC01 — អាគុយថ្មលីចូម 72V 30A, ល្បឿន 60km/h, ចម្ងាយបើកបរ 100km។",
+    "shortDescEn": "Electric Scooter SC01 — 72V 30A Lithium battery, 60 km/h speed, 100 km range.",
+    "categorySlug": "electric-scooters",
+    "brand": null,
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-model-sc01-lithium/01.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/02.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/03.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/04.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/05.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/06.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/07.jpg",
+      "/images/telegram/emoto-model-sc01-lithium/08.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ូដែល",
+        "specKeyEn": "Model",
+        "specValueKm": "SC01",
+        "specValueEn": "SC01"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "អាគុយថ្មលីចូម 72V 30A",
+        "specValueEn": "72V 30A Lithium Battery"
+      },
+      {
+        "specKeyKm": "ល្បឿនអតិបរមា",
+        "specKeyEn": "Top Speed",
+        "specValueKm": "60 km/h",
+        "specValueEn": "60 km/h"
+      },
+      {
+        "specKeyKm": "ចម្ងាយបើកបរ",
+        "specKeyEn": "Range",
+        "specValueKm": "100 km",
+        "specValueEn": "100 km"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-M42",
+    "slug": "emoto-e-lightning-m42",
+    "nameKm": "កង់អាគុយអ៊ីឡៃថ៍នីង Model M42",
+    "nameEn": "E-LIGHTNING Model M42",
+    "shortDescKm": "កង់អាគុយអ៊ីឡៃថ៍នីង M42 — កម្លាំងម៉ូទ័រ 1200W, អាគុយ 60V/20Ah, សំបកកង់ 300-10។",
+    "shortDescEn": "E-LIGHTNING M42 — 1200W motor, 60V/20Ah battery, 300-10 tire.",
+    "categorySlug": "electric-scooters",
+    "brand": {
+      "slug": "e-lightning",
+      "name": "E-LIGHTNING"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/emoto-e-lightning-m42/01.jpg",
+      "/images/telegram/emoto-e-lightning-m42/02.jpg",
+      "/images/telegram/emoto-e-lightning-m42/03.jpg",
+      "/images/telegram/emoto-e-lightning-m42/04.jpg",
+      "/images/telegram/emoto-e-lightning-m42/05.jpg",
+      "/images/telegram/emoto-e-lightning-m42/06.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក / ម៉ូដែល",
+        "specKeyEn": "Brand / Model",
+        "specValueKm": "E-LIGHTNING M42",
+        "specValueEn": "E-LIGHTNING M42"
+      },
+      {
+        "specKeyKm": "កម្លាំងម៉ូទ័រ",
+        "specKeyEn": "Motor Power",
+        "specValueKm": "1200W",
+        "specValueEn": "1200W"
+      },
+      {
+        "specKeyKm": "អាគុយ",
+        "specKeyEn": "Battery",
+        "specValueKm": "60V / 20Ah",
+        "specValueEn": "60V / 20Ah"
+      },
+      {
+        "specKeyKm": "សំបកកង់",
+        "specKeyEn": "Tire Size",
+        "specValueKm": "300-10",
+        "specValueEn": "300-10"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-CHG-48V12AH",
+    "slug": "tianneng-charger-48v-12ah",
+    "nameKm": "ឆ្នាំងសាក TIANNENG Digital Display 48V 12Ah",
+    "nameEn": "TIANNENG Digital Display Charger 48V 12Ah",
+    "shortDescKm": "ឆ្នាំងសាក TIANNENG Digital Display សម្រាប់អាគុយស្ងួត Lead-Acid 48V 12Ah។",
+    "shortDescEn": "TIANNENG Digital Display Premium Charger for 48V 12Ah Lead-Acid Battery.",
+    "categorySlug": "battery-chargers",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/tianneng-charger-48v-12ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "TIANNENG",
+        "specValueEn": "TIANNENG"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Lead-Acid Battery"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក",
+        "specKeyEn": "Rating",
+        "specValueKm": "48V 12Ah",
+        "specValueEn": "48V 12Ah"
+      },
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Digital Display",
+        "specValueEn": "Digital Display"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-CHG-48V20AH",
+    "slug": "tianneng-charger-48v-20ah",
+    "nameKm": "ឆ្នាំងសាក TIANNENG Digital Display 48V 20Ah",
+    "nameEn": "TIANNENG Digital Display Charger 48V 20Ah",
+    "shortDescKm": "ឆ្នាំងសាក TIANNENG Digital Display សម្រាប់អាគុយស្ងួត Lead-Acid 48V 20Ah។",
+    "shortDescEn": "TIANNENG Digital Display Premium Charger for 48V 20Ah Lead-Acid Battery.",
+    "categorySlug": "battery-chargers",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/tianneng-charger-48v-20ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "TIANNENG",
+        "specValueEn": "TIANNENG"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Lead-Acid Battery"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក",
+        "specKeyEn": "Rating",
+        "specValueKm": "48V 20Ah",
+        "specValueEn": "48V 20Ah"
+      },
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Digital Display",
+        "specValueEn": "Digital Display"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-CHG-60V20AH",
+    "slug": "tianneng-charger-60v-20ah",
+    "nameKm": "ឆ្នាំងសាក TIANNENG Digital Display 60V 20Ah",
+    "nameEn": "TIANNENG Digital Display Charger 60V 20Ah",
+    "shortDescKm": "ឆ្នាំងសាក TIANNENG Digital Display សម្រាប់អាគុយស្ងួត Lead-Acid 60V 20Ah។",
+    "shortDescEn": "TIANNENG Digital Display Premium Charger for 60V 20Ah Lead-Acid Battery.",
+    "categorySlug": "battery-chargers",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/tianneng-charger-60v-20ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "TIANNENG",
+        "specValueEn": "TIANNENG"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Lead-Acid Battery"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក",
+        "specKeyEn": "Rating",
+        "specValueKm": "60V 20Ah",
+        "specValueEn": "60V 20Ah"
+      },
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Digital Display",
+        "specValueEn": "Digital Display"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-CHG-72V20AH",
+    "slug": "tianneng-charger-72v-20ah",
+    "nameKm": "ឆ្នាំងសាក TIANNENG Digital Display 72V 20Ah",
+    "nameEn": "TIANNENG Digital Display Charger 72V 20Ah",
+    "shortDescKm": "ឆ្នាំងសាក TIANNENG Digital Display សម្រាប់អាគុយស្ងួត Lead-Acid 72V 20Ah។",
+    "shortDescEn": "TIANNENG Digital Display Premium Charger for 72V 20Ah Lead-Acid Battery.",
+    "categorySlug": "battery-chargers",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/tianneng-charger-72v-20ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "TIANNENG",
+        "specValueEn": "TIANNENG"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Lead-Acid Battery"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក",
+        "specKeyEn": "Rating",
+        "specValueKm": "72V 20Ah",
+        "specValueEn": "72V 20Ah"
+      },
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Digital Display",
+        "specValueEn": "Digital Display"
+      }
+    ]
+  },
+  {
+    "sku": "VE-TG-CHG-72V35AH",
+    "slug": "tianneng-charger-72v-35ah",
+    "nameKm": "ឆ្នាំងសាក TIANNENG Digital Display 72V 35Ah",
+    "nameEn": "TIANNENG Digital Display Charger 72V 35Ah",
+    "shortDescKm": "ឆ្នាំងសាក TIANNENG Digital Display សម្រាប់អាគុយស្ងួត Lead-Acid 72V 35Ah។",
+    "shortDescEn": "TIANNENG Digital Display Premium Charger for 72V 35Ah Lead-Acid Battery.",
+    "categorySlug": "battery-chargers",
+    "brand": {
+      "slug": "tianneng",
+      "name": "TIANNENG"
+    },
+    "regularPriceUsd": 0,
+    "isFeatured": false,
+    "isPopular": false,
+    "stockQuantity": 5,
+    "imageUrls": [
+      "/images/telegram/tianneng-charger-72v-35ah/01.jpg"
+    ],
+    "specs": [
+      {
+        "specKeyKm": "ម៉ាក",
+        "specKeyEn": "Brand",
+        "specValueKm": "TIANNENG",
+        "specValueEn": "TIANNENG"
+      },
+      {
+        "specKeyKm": "ប្រភេទអាគុយ",
+        "specKeyEn": "Battery Type",
+        "specValueKm": "Lead-Acid (អាគុយស្ងួត)",
+        "specValueEn": "Lead-Acid Battery"
+      },
+      {
+        "specKeyKm": "កម្លាំងសាក",
+        "specKeyEn": "Rating",
+        "specValueKm": "72V 35Ah",
+        "specValueEn": "72V 35Ah"
+      },
+      {
+        "specKeyKm": "អេក្រង់",
+        "specKeyEn": "Display",
+        "specValueKm": "Digital Display",
+        "specValueEn": "Digital Display"
+      }
+    ]
+  }
+]

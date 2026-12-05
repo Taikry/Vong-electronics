@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Shield, ShoppingCart, Star, Zap } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Shield, ShoppingCart, Star, Zap } from 'lucide-react';
 import type { ProductDTO } from '@vong/shared';
 import { ProductCard } from '../components/ProductCard';
 import { ErrorState, LoadingSkeleton } from '../components/States';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useToast } from '../contexts/ToastContext';
 import { useI18n } from '../i18n';
 import { apiRequest } from '../lib/api';
@@ -22,6 +23,7 @@ export function ProductDetailPage() {
   const navigate = useNavigate();
   const { pick, t } = useI18n();
   const { formatPrice, formatBoth } = useCurrency();
+  const { settings } = useSettings();
   const { addItem } = useCart();
   const { notify } = useToast();
 
@@ -67,6 +69,7 @@ export function ProductDetailPage() {
   const dual = formatBoth(product.effectivePriceUsd);
   const hasDiscount =
     product.salePriceUsd !== null && product.salePriceUsd < product.regularPriceUsd;
+  const isInquiryPrice = product.effectivePriceUsd <= 0;
   const outOfStock = product.stockQuantity <= 0;
   const activeImage = product.images[selectedImg]?.url;
 
@@ -95,15 +98,17 @@ export function ProductDetailPage() {
           name,
           sku: product.sku,
           description: shortDesc || description || name,
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: product.effectivePriceUsd,
-            availability:
-              product.stockQuantity > 0
-                ? 'https://schema.org/InStock'
-                : 'https://schema.org/OutOfStock'
-          }
+          offers: isInquiryPrice
+            ? undefined
+            : {
+                '@type': 'Offer',
+                priceCurrency: 'USD',
+                price: product.effectivePriceUsd,
+                availability:
+                  product.stockQuantity > 0
+                    ? 'https://schema.org/InStock'
+                    : 'https://schema.org/OutOfStock'
+              }
         }}
       />
 
@@ -168,19 +173,30 @@ export function ProductDetailPage() {
           {shortDesc && <p className="mt-3 text-base leading-relaxed text-[#A7B5AC]">{shortDesc}</p>}
 
           <div className="mt-6 rounded-2xl border border-[#10B981]/25 bg-[#14221B] p-5">
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-extrabold text-[#34D399]">
-                {formatPrice(product.effectivePriceUsd)}
-              </span>
-              {hasDiscount && (
-                <span className="text-lg text-[#A7B5AC] line-through">
-                  {formatPrice(product.regularPriceUsd)}
-                </span>
-              )}
-            </div>
-            <p className="mt-1 text-sm text-[#A7B5AC]">
-              {dual.usd} • {dual.khr}
-            </p>
+            {isInquiryPrice ? (
+              <>
+                <div className="text-3xl font-extrabold text-[#34D399]">
+                  {t.shop.contactForPrice}
+                </div>
+                <p className="mt-1.5 text-sm text-[#A7B5AC]">{t.shop.inquireToOrder}</p>
+              </>
+            ) : (
+              <>
+                <div className="flex items-baseline gap-3">
+                  <span className="text-3xl font-extrabold text-[#34D399]">
+                    {formatPrice(product.effectivePriceUsd)}
+                  </span>
+                  {hasDiscount && (
+                    <span className="text-lg text-[#A7B5AC] line-through">
+                      {formatPrice(product.regularPriceUsd)}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-sm text-[#A7B5AC]">
+                  {dual.usd} • {dual.khr}
+                </p>
+              </>
+            )}
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
               <CheckCircle2 className={`h-4 w-4 ${outOfStock ? 'text-red-400' : 'text-[#10B981]'}`} />
               {outOfStock
@@ -189,44 +205,65 @@ export function ProductDetailPage() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center rounded-xl border border-white/15 bg-[#101A15]">
+          {isInquiryPrice ? (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={settings.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-sm font-extrabold text-[#050B08] hover:bg-[#34D399]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {t.buttons.telegram}
+              </a>
+              <a
+                href={`tel:${settings.phone}`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#10B981]/50 bg-[#064E3B] px-5 py-3 text-sm font-bold text-white hover:bg-[#10B981] hover:text-[#050B08]"
+              >
+                <Phone className="h-4 w-4" />
+                {t.buttons.callNow} ({settings.phone})
+              </a>
+            </div>
+          ) : (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center rounded-xl border border-white/15 bg-[#101A15]">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  className="px-3.5 py-2.5 text-lg font-bold text-white"
+                >
+                  -
+                </button>
+                <span className="min-w-10 text-center text-sm font-bold">{qty}</span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.min(Math.max(1, product.stockQuantity), q + 1))}
+                  className="px-3.5 py-2.5 text-lg font-bold text-white"
+                >
+                  +
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="px-3.5 py-2.5 text-lg font-bold text-white"
+                disabled={outOfStock}
+                onClick={() => void handleAdd(false)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-sm font-extrabold text-[#050B08] hover:bg-[#34D399] disabled:opacity-40"
               >
-                -
+                <ShoppingCart className="h-4 w-4" />
+                {t.buttons.addToCart}
               </button>
-              <span className="min-w-10 text-center text-sm font-bold">{qty}</span>
+
               <button
                 type="button"
-                onClick={() => setQty((q) => Math.min(Math.max(1, product.stockQuantity), q + 1))}
-                className="px-3.5 py-2.5 text-lg font-bold text-white"
+                disabled={outOfStock}
+                onClick={() => void handleAdd(true)}
+                className="rounded-xl border border-[#10B981]/50 bg-[#064E3B] px-5 py-3 text-sm font-bold text-white hover:bg-[#10B981] hover:text-[#050B08] disabled:opacity-40"
               >
-                +
+                {t.buttons.buyNow}
               </button>
             </div>
-
-            <button
-              type="button"
-              disabled={outOfStock}
-              onClick={() => void handleAdd(false)}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-sm font-extrabold text-[#050B08] hover:bg-[#34D399] disabled:opacity-40"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {t.buttons.addToCart}
-            </button>
-
-            <button
-              type="button"
-              disabled={outOfStock}
-              onClick={() => void handleAdd(true)}
-              className="rounded-xl border border-[#10B981]/50 bg-[#064E3B] px-5 py-3 text-sm font-bold text-white hover:bg-[#10B981] hover:text-[#050B08] disabled:opacity-40"
-            >
-              {t.buttons.buyNow}
-            </button>
-          </div>
+          )}
 
           {warranty && (
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#10B981]/20 bg-[#101A15] p-4">
